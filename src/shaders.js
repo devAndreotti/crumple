@@ -5,7 +5,7 @@ precision highp float;
 in vec2 aXY;
 uniform sampler2D uH;
 uniform int uShape;
-uniform float uP, uK0, uKres, uA0, uAres, uScale, uSeedA, uSquash, uRoll, uCurl, uTear, uStubX, uIsStub, uFoldSide, uFoldBw, uFoldY, uEdge, uThick;
+uniform float uP, uK0, uKres, uA0, uAres, uScale, uSeedA, uSquash, uRoll, uCurl, uTear, uStubX, uIsStub, uFoldSide, uFoldBw, uFoldY, uEdge, uThick, uFoldDir;
 uniform vec2 uHalf;
 uniform mat4 uModel, uProj;
 out vec3 vPos; out vec3 vNrm; out vec2 vUv; out float vE; out float vAmp; out float vStress;
@@ -155,9 +155,10 @@ vec3 place(vec2 xy, out float e, out float amp, out vec3 n){
       p.x += uFoldSide * uHalf.x * 0.5 * (1.0 - em);
     } else {
       float y3 = uHalf.y / 3.0;
-      // the bottom third is a bit shorter (folds at 1.08 thirds): its edge stops before the top fold
-      foldY(p, n, -y3 * 1.08, -1.0, 3.12 * (1.0 - e1), uFoldBw);
-      foldY(p, n, y3, 1.0, 3.12 * (1.0 - e2), uFoldBw * 2.6);
+      // the bottom third is a bit shorter (folds at 1.08 thirds): its edge stops before the top fold.
+      // uFoldDir -1 folds both thirds backwards (the envelope letter, see compose in motion.js)
+      foldY(p, n, -y3 * 1.08, -1.0, uFoldDir * 3.12 * (1.0 - e1), uFoldBw);
+      foldY(p, n, y3, 1.0, uFoldDir * 3.12 * (1.0 - e2), uFoldBw * 2.6);
     }
     amp = mix(uA0, uAres, e);
   }

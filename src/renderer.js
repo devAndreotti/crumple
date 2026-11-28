@@ -325,6 +325,7 @@ export function Renderer(canvas, options = {}) {
     gl.uniform1f(u.uFoldSide, P.T.stub ? -1 : 1);
     gl.uniform1f(u.uFoldBw, (P.T.card ? 0.03 : 0.016) * Math.sqrt(wScale / (P.T.card ? 3.25 : 1.0)));
     gl.uniform1f(u.uFoldY, P.foldY || 0);
+    gl.uniform1f(u.uFoldDir, st.fold || 1);
     gl.uniform1f(u.uThick, f > 0.5 ? -0.006 : 0.006);
     gl.uniform1f(u.uScale, st.sc);
     gl.uniform1f(u.uBump, 1.0);

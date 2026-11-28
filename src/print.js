@@ -625,13 +625,18 @@ function postcardBack(ctx, W, H, cfg, r) {
 function envelopeBack(ctx, W, H, T, cfg, r) {
   const ab = Math.round(T.flap / T.h * H);
   ctx.save();
-  ctx.translate(W / 2, ab * 0.36);
-  ctx.fillStyle = 'rgba(140,20,24,0.95)';
-  ctx.beginPath();
-  for (let a = 0; a <= Math.PI * 2 + 0.01; a += 0.2) { const q = 46 * (1 + 0.06 * Math.sin(a * 7 + r() * 0.3)); if (a) ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); else ctx.moveTo(q, 0); }
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(90,10,14,0.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = 'rgba(80,8,12,0.9)'; ctx.font = 'bold 30px "Special Elite"'; ctx.textAlign = 'center'; ctx.fillText('A', 0, 11);
+  // turned half a circle: the flap folds over the other side, so the symbol reads upright once the envelope is sealed
+  ctx.translate(W / 2, ab * 0.36); ctx.rotate(Math.PI);
+  // a custom seal replaces the built-in one (an envelope has a single seal: drawPrint skips the body one)
+  if (cfg.seal) drawWaxSeal(ctx, 0, 0, cfg.seal);
+  else {
+    ctx.fillStyle = 'rgba(140,20,24,0.95)';
+    ctx.beginPath();
+    for (let a = 0; a <= Math.PI * 2 + 0.01; a += 0.2) { const q = 46 * (1 + 0.06 * Math.sin(a * 7 + r() * 0.3)); if (a) ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); else ctx.moveTo(q, 0); }
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(90,10,14,0.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(80,8,12,0.9)'; ctx.font = 'bold 30px "Special Elite"'; ctx.textAlign = 'center'; ctx.fillText('A', 0, 11);
+  }
   ctx.restore();
   const sx = W - 180, sy = ab + 40;
   ctx.fillStyle = 'rgba(70,105,140,0.85)'; ctx.fillRect(sx, sy, 120, 140);
@@ -782,7 +787,8 @@ export async function drawPrint(cfg, T, side, openings) {
       try { await WEAR_APPLIERS[s](ctx, c, W, H, cfg, front, rs); } catch (_) {}
     }
   }
-  if (front && cfg.seal) drawWaxSeal(ctx, W / 2, H - 140, cfg.seal);
+  // an envelope wears its seal on the flap (envelopeBack), not a second one on the body
+  if (front && cfg.seal && cfg.type !== 'envelope') drawWaxSeal(ctx, W / 2, H - 140, cfg.seal);
   // the stamp sits over the text, the tape over everything; both are only on the front
   if (front && cfg.states.includes('stamp')) rubberStamp(ctx, W, H, cfg, textEnd);
   if (front && cfg.states.includes('tape')) tape(ctx, W, H, cfg);
