@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-11-28
+
+### Fixed
+
+- Envelope with a custom `seal`: it now replaces the built-in seal on the flap instead of adding a second one on the body. The flap seal is drawn turned so its symbol reads upright once the envelope is sealed.
+- Envelope letter: its thirds fold away from the camera (backwards on the front side, forwards once flipped), so no fold of the letter pokes through the envelope body while it rises (the grey triangle), and the side that comes out of the pocket is the middle of the letter's front, upright, instead of the back of the top third upside down.
+
+## [1.3.0] - 2026-11-01
+
 ### Added
 
 - 4 new paper presets in core catalog: `fax` (thermal G3 paper with scan lines), `cyanotype` (Prussian blue solar print on heavy 220 gsm cotton), `manuscript` (medieval illuminated folio on 160 gsm rag paper), and `market` (thin thermal grocery receipt, 48 gsm).
@@ -37,8 +46,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Immediate sound retunes cancel stale scheduled automation.
 - A browser that refuses `AudioContext` no longer breaks the open or flip animation.
 - Docs: `config.assets` is not detected for ES modules; set it yourself there.
-- Envelope with a custom `seal`: it now replaces the built-in seal on the flap instead of adding a second one on the body. The flap seal is drawn turned so its symbol reads upright once the envelope is sealed.
-- Envelope letter: its thirds fold away from the camera (backwards on the front side, forwards once flipped), so no fold of the letter pokes through the envelope body while it rises (the grey triangle), and the side that comes out of the pocket is the middle of the letter's front, upright, instead of the back of the top third upside down.
 
 ## [1.2.0] - 2026-10-29
 
