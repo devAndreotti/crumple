@@ -58,8 +58,11 @@ export function compose(P, A, b) {
   // the letter uses the envelope's transform plus a local offset: inside the pocket (behind the body), rising through the mouth.
   // drawPaper turns the offset with the flip, so it is counter-turned by the same yaw: the pocket stays behind the body on both sides
   const ly = -0.08 + fl * 0.5, oz = -0.035 * (1 - fd), yaw = Math.PI * easeIO(clamp(A.f));
-  const end = [0, 0, -0.02];
-  const letter = { ...b, cx: lerp(env.cx, 0, fd), cy: lerp(env.cy, 0, fd), sc: lerp(env.sc, b.scLetter, fd), rot: env.rot.map((a, i) => lerp(a, end[i] + (b.adjust ? b.adjust[i] : 0), fd)), local: [-Math.sin(yaw) * oz, ly * (1 - fd), Math.cos(yaw) * oz], p: easeUnfold(fu), f: A.f, tear: 0, front: frontOf(C, A.burnOpen || 0), destroy: A.destroy !== undefined, alpha };
+  // its thirds fold away from the camera (backwards, or forwards once flipped): no fold pokes through the body, and the
+  // side that rises out of the pocket is the middle panel, upright (a third folded towards the camera shows upside down).
+  // The side switches at f = 0.5, when the paper is edge-on
+  const end = [0, 0, -0.02], fold = clamp(A.f) < 0.5 ? -1 : 1;
+  const letter = { ...b, fold, cx: lerp(env.cx, 0, fd), cy: lerp(env.cy, 0, fd), sc: lerp(env.sc, b.scLetter, fd), rot: env.rot.map((a, i) => lerp(a, end[i] + (b.adjust ? b.adjust[i] : 0), fd)), local: [-Math.sin(yaw) * oz, ly * (1 - fd), Math.cos(yaw) * oz], p: easeUnfold(fu), f: A.f, tear: 0, front: frontOf(C, A.burnOpen || 0), destroy: A.destroy !== undefined, alpha };
   // the closed letter inside the closed envelope is not drawn at all
   const items = fd >= 0.999 ? [{ P: C, st: letter }] : p < 0.01 ? [{ P, st: env }] : [{ P, st: env }, { P: C, st: letter }];
   return { items, shadow: fd < 0.5 ? { P, st: env } : { P: C, st: letter }, active: fd < 0.5 ? { P, st: env } : { P: C, st: letter } };

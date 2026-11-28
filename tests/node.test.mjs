@@ -281,6 +281,19 @@ test('nextLod: thresholds and hysteresis band', async () => {
   assert.equal(nextLod(2, 100), 2);
 });
 
+// the envelope letter folds its thirds away from the camera: backwards on the front, forwards once flipped (a third
+// folded towards the camera would poke through the body and show the letter's back upside down)
+test('compose: the envelope letter folds away from the camera on both sides', async () => {
+  const { compose } = await import('../src/motion.js');
+  const C = { front0: -1, burned: 0 }, P = { cfg: { type: 'envelope' }, letter: C, front0: -1, burned: 0 };
+  const b = { cx: 0, cy: 0, sc: 1, scLetter: 1, rot: [0, 0, 0], vhU: 1 };
+  const letter = (p, f) => compose(P, { p, f }, b).items.find((it) => it.P === C);
+  assert.equal(compose(P, { p: 0, f: 0 }, b).items.length, 1);
+  assert.equal(letter(0.3, 0).st.fold, -1);
+  assert.equal(letter(0.3, 1).st.fold, 1);
+  assert.equal(letter(0.9, 0).st.fold, -1);
+});
+
 test('normalize(null) falls back to the default config', () => {
   assert.equal(normalize(null).type, normalize().type);
 });
