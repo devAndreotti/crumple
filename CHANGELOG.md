@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Scene: the paper lands where its trigger really is. On the way back the trigger is measured every frame (a page that scrolled, zoomed or changed its layout while the paper was open no longer sends it to the old spot), and the take-off and landing use the trigger's real size and angle: a rotated trigger no longer makes the paper land straight and too big.
+- Scene: the landing hands over to the trigger. In the last stretch of the flight the trigger shows again while the drawing fades out, so a trigger tucked behind something (a TV, a stack of books) is not covered by a paper that lands on top of everything and then swaps.
+
+### Added
+
+- `crumple:closed` event, when the paper has landed back on its trigger.
+
 ## [1.3.1] - 2026-11-28
 
 ### Fixed

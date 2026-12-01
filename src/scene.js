@@ -135,6 +135,26 @@ body.crumple-open{overflow:hidden;touch-action:none}
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   }
 
+  // where the paper takes off and lands: the trigger's center, its real size and its angle on screen. The bounding box of
+  // a rotated trigger is bigger than the trigger, so a paper that landed straight and at that size "jumped" when the
+  // trigger came back; now it lands at the trigger's size and angle
+  function spot(btn) {
+    const r = btn.getBoundingClientRect();
+    let ang = 0;
+    try {
+      const cs = getComputedStyle(btn);
+      if (cs.transform && cs.transform !== 'none') { const m = new DOMMatrixReadOnly(cs.transform); ang = Math.atan2(m.b, m.a); }
+      const ro = /^(-?[\d.]+)deg$/.exec(cs.rotate || '');
+      if (ro) ang += +ro[1] * Math.PI / 180;
+    } catch (e) { /* no computed style (tests, old browsers): straight */ }
+    const c = Math.abs(Math.cos(ang)), sn = Math.abs(Math.sin(ang)), det = c * c - sn * sn;
+    let w = r.width, h = r.height;
+    if (det > 0.3) { w = (c * r.width - sn * r.height) / det; h = (c * r.height - sn * r.width) / det; }
+    if (!(w > 0) || !(h > 0)) { w = r.width; h = r.height; ang = 0; }
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    return { left: cx - w / 2, top: cy - h / 2, width: w, height: h, ang };
+  }
+
   function frameState(now) {
     const P = A.P, vw = cv.clientWidth, vh = cv.clientHeight;
     const ppu = vh / (2 * D * Math.tan(FOV / 2));
@@ -156,6 +176,8 @@ body.crumple-open{overflow:hidden;touch-action:none}
     const spin = reduce ? 0 : smooth(tf) * kSpin;
     const tumble = [0.55, 1.15, 0.35], end = [0, 0, -0.02];
     const rot = P.pose.map((a, i) => (a + tumble[i] * spin) * (1 - pe) + end[i] * pe);
+    // the trigger's own angle on the page: the paper leaves and lands turned like it (CSS turns clockwise, here y is up)
+    if (fr.ang) rot[2] -= fr.ang * (1 - smooth(tf));
     let sc = s0 + (s1 - s0) * Math.pow(tf, 1.25);
     // little hop before leaving, a bounce when landing back, and the sheet settling once open
     const ball = 0.9 * fr.width / ppu;
@@ -193,6 +215,7 @@ body.crumple-open{overflow:hidden;touch-action:none}
     A.tPrev = now;
     const busy = step(A, now);
     if (!A) return;
+    if (A.phase === 'closing' && !reduce && A.destroy === undefined) landing();
     const lamp = approachLamp(A, dt);
     A.lampMoving = lamp;
     if (A.P.burnPts && A.P.front0 > -0.5 && A.phase === 'open' && A.destroy === undefined) A.burnOpen = Math.min(0.08, (A.burnOpen || 0) + dt * 0.004);
@@ -221,7 +244,7 @@ body.crumple-open{overflow:hidden;touch-action:none}
     // redaction bars fade on every opening: redraw after the first frame
     if (P.hasRedaction || (P.letter && P.letter.hasRedaction)) requestAnimationFrame(() => { if (A && A.P === P) Promise.all([P.hasRedaction && R.refreshPrint(P), P.letter && P.letter.hasRedaction && R.refreshPrint(P.letter)]).then(kick, kick); });
     const p0 = ent.opened ? openAmount(P) : 0;
-    A = { P, ent, from: ent.btn.getBoundingClientRect(), tf: 0, p: p0, ext0: extentAt(P, p0), f: 0, tear: 0, tw: [], phase: 'opening', dragging: false, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 };
+    A = { P, ent, from: spot(ent.btn), tf: 0, p: p0, ext0: extentAt(P, p0), f: 0, tear: 0, tw: [], phase: 'opening', dragging: false, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 };
     parts.clear();
     ent.btn.classList.add('active');
     document.body.classList.add('crumple-open');
@@ -273,12 +296,25 @@ body.crumple-open{overflow:hidden;touch-action:none}
     A.burnOpen = 0;
   }
 
+  // on the way back the spot is measured every frame (the page may have moved: a scroll, a layout change, a zoom), and in
+  // the last stretch the paper hands over to the trigger: the trigger shows again (behind whatever covers it, like a TV or
+  // a tower) while the drawing fades out. Before, the paper landed on top of everything and then swapped for the trigger
+  function landing() {
+    const btn = A.ent.btn;
+    if (btn.isConnected) A.from = spot(btn);
+    if (!A.handoff && A.tf < 0.22) {
+      A.handoff = true;
+      btn.classList.remove('active');
+      cv.style.opacity = '0';
+    }
+  }
+
   function close() {
     if (!A || A.phase === 'closing') return;
     if (A.P.cfg.burnAfterReading && A.p > 0.9 && A.phase === 'open') { burnAway(); return; }
     keepBurn();
     A.phase = 'closing'; A.dragging = false; A.lampOn = 0;
-    A.from = A.ent.btn.getBoundingClientRect();
+    A.from = spot(A.ent.btn);
     backdrop.classList.remove('on'); bar.classList.remove('on'); hint.classList.remove('on');
     cv.style.pointerEvents = 'none';
     A.tw = A.tw.filter((t) => t.key !== 'settle'); A.settle = 1;
@@ -339,6 +375,7 @@ body.crumple-open{overflow:hidden;touch-action:none}
     srEl.textContent = '';
     if (!destroyed) ent.btn.focus({ preventScroll: true });
     updateTrigger(ent);
+    emitEvent(ent.btn, 'closed', { id: ent.cfg.id });
   }
 
   // any time but while closing or burning away (the flip turns the whole model, so it works at any opening)
@@ -613,7 +650,7 @@ body.crumple-open{overflow:hidden;touch-action:none}
       if (destroy !== undefined) await R.ensureBurn(ent.P);
       cancelAnimationFrame(raf); raf = 0;
       resize();
-      A = { P: ent.P, ent, from: ent.btn.getBoundingClientRect(), tf, p, f, tear: tearV, tw: [], phase: 'open', burnOpen: 0 };
+      A = { P: ent.P, ent, from: spot(ent.btn), tf, p, f, tear: tearV, tw: [], phase: 'open', burnOpen: 0 };
       if (destroy !== undefined) A.destroy = destroy;
       cv.style.display = 'block'; backdrop.classList.add('on');
       entries.forEach((x) => x.btn.classList.toggle('active', x === ent));
