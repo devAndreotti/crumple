@@ -431,6 +431,7 @@ The types are in [`crumple.d.ts`](./crumple.d.ts).
 |---|---|---|
 | `crumple:open` | `{ id, openings?, fallback? }` | The paper opens. `openings` counts the openings of that id. `fallback` is `true` for the CSS version. |
 | `crumple:close` | `{ id }` | The paper starts closing. |
+| `crumple:closed` | `{ id }` | The paper has landed back on its trigger. |
 | `crumple:flip` | `{ id, back }` | The paper flips. `back` is `true` when the back is now shown. |
 | `crumple:tear` | `{ id }` | The ticket stub is torn off. |
 | `crumple:burn` | `{ id }` | A `burnAfterReading` paper has finished burning. |

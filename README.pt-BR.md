@@ -431,6 +431,7 @@ O `Scene` dispara estes eventos no elemento gatilho. Eles sobem pela página (bu
 |---|---|---|
 | `crumple:open` | `{ id, openings?, fallback? }` | O papel abre. `openings` conta as aberturas daquele id. `fallback` é `true` na versão em CSS. |
 | `crumple:close` | `{ id }` | O papel começa a fechar. |
+| `crumple:closed` | `{ id }` | O papel pousou de volta no gatilho. |
 | `crumple:flip` | `{ id, back }` | O papel vira. `back` é `true` quando o verso passa a aparecer. |
 | `crumple:tear` | `{ id }` | O canhoto do ingresso é rasgado. |
 | `crumple:burn` | `{ id }` | Um papel com `burnAfterReading` terminou de queimar. |
