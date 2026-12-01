@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-01
+
 ### Fixed
 
 - Scene: the paper lands where its trigger really is. On the way back the trigger is measured every frame (a page that scrolled, zoomed or changed its layout while the paper was open no longer sends it to the old spot), and the take-off and landing use the trigger's real size and angle: a rotated trigger no longer makes the paper land straight and too big.
