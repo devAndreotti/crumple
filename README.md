@@ -187,7 +187,7 @@ Every paper is born from a config object. Missing fields take the defaults shown
 | `text` | `string` | the type's sample text | Front text, with the [text markup](#text-markup). |
 | `back` | `string` | `''` | Back text. Flip with the button, a double click or the F key. |
 | `seed` | `number` | `7` | Changes the creases, pose, stains and tears. |
-| `open` | `'auto' \| 'drag'` | `'auto'` | `'auto'` unfolds by itself. `'drag'` waits for the reader to drag or pinch it open. |
+| `open` | `'auto' \| 'drag' \| 'flat'` | `'auto'` | `'auto'` unfolds by itself. `'drag'` waits for the reader to drag or pinch it open. `'flat'` is a sheet that is already open where it sits (a photo on a board, a print on a desk): it flies to the center open, can be flipped, and flies back open, with no unfolding or crumpling. |
 | `hiddenInk` | `string` | `''` | Writing that shows only under grazing light (the flashlight). |
 | `burnAfterReading` | `boolean` | `false` | On close, the paper burns away for good. The burn is remembered in `localStorage`. |
 | `burn` | `'corner' \| 'edge' \| 'center' \| 'spots'` | `'corner'` | Where the fire starts, for the `burnt` state, `burnAfterReading` and `Stage.burn()`. Invalid values fall back to `'corner'`. |

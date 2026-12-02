@@ -187,7 +187,7 @@ Cada papel nasce de um objeto de configuração. Campos que faltam recebem os pa
 | `text` | `string` | o texto de exemplo do tipo | Texto da frente, com a [marcação de texto](#marcação-de-texto). |
 | `back` | `string` | `''` | Texto do verso. Vire pelo botão, pelo duplo clique ou pela tecla F. |
 | `seed` | `number` | `7` | Muda vincos, pose, manchas e rasgos. |
-| `open` | `'auto' \| 'drag'` | `'auto'` | `'auto'` desamassa sozinho. `'drag'` espera quem lê arrastar ou fazer pinça para abrir. |
+| `open` | `'auto' \| 'drag' \| 'flat'` | `'auto'` | `'auto'` desamassa sozinho. `'drag'` espera quem lê arrastar ou fazer pinça para abrir. `'flat'` é uma folha que já está aberta onde fica (uma foto num quadro, uma impressão na mesa): voa aberta até o centro, pode ser virada e volta aberta, sem desamassar nem amassar. |
 | `hiddenInk` | `string` | `''` | Escrita que só aparece sob luz rasante (a lanterna). |
 | `burnAfterReading` | `boolean` | `false` | Ao fechar, o papel queima e some de vez. A queima fica guardada no `localStorage`. |
 | `burn` | `'corner' \| 'edge' \| 'center' \| 'spots'` | `'corner'` | De onde começa o fogo, no estado `burnt`, em `burnAfterReading` e em `Stage.burn()`. Valores inválidos caem em `'corner'`. |

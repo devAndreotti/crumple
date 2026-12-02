@@ -97,7 +97,7 @@ export function normalize(c = {}) {
     text: typeof c.text === 'string' ? c.text : (TEXTS[type] || ''),
     back: typeof c.back === 'string' ? c.back : '',
     seed: Number.isFinite(c.seed) ? Math.trunc(c.seed) : 7, // 0 is a valid seed (rng starts from 1 either way)
-    open: c.open === 'drag' ? 'drag' : 'auto',
+    open: c.open === 'drag' || c.open === 'flat' ? c.open : 'auto',
     hiddenInk: typeof c.hiddenInk === 'string' ? c.hiddenInk : '',
     burnAfterReading: !!c.burnAfterReading,
     burn: BURNS.includes(c.burn) ? c.burn : 'corner',
