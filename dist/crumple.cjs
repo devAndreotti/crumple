@@ -24,7 +24,7 @@ Fn(So, {
   Sound: () => le,
   Stage: () => Tn,
   TEXTS: () => Bt,
-  TYPES: () => Re,
+  TYPES: () => Pe,
   config: () => Le,
   normalize: () => Je,
   registerPaperType: () => tn,
@@ -164,7 +164,7 @@ function xe(e) {
 }
 
 // .build/catalog.js
-var Re = {
+var Pe = {
   typed: { name: "Typewritten sheet", w: 0.84, h: 1.1, color: [0.945, 0.92, 0.865], shape: "ball", font: "Special Elite", size: 42, lineHeight: 62, x: 96, y: 190, ink: [31, 29, 28], typewriter: !0, gsm: 80 },
   notebook: { name: "Notebook page", w: 0.84, h: 1.1, color: [0.955, 0.945, 0.905], shape: "flat", font: "Caveat", size: 56, lineHeight: 52, x: 150, y: 206, ink: [28, 45, 110], hand: !0, gsm: 75 },
   form: { name: "Continuous form", w: 0.92, h: 1, color: [0.95, 0.95, 0.935], shape: "quarters", font: "VT323", size: 46, lineHeight: 64, x: 120, y: 172, ink: [44, 44, 58], typewriter: !0, gsm: 70 },
@@ -323,8 +323,8 @@ THANK YOU FOR SHOPPING!`
 12 Paper Lane
 Foldtown`, qt = ["never", "again", "always", "not yet", "once more", "still"], Tt = {};
 function tn(e, n) {
-  if (Re[e]) throw new Error(`Paper type "${e}" already exists`);
-  Re[e] = n;
+  if (Pe[e]) throw new Error(`Paper type "${e}" already exists`);
+  Pe[e] = n;
 }
 function nn(e, n) {
   if (at[e]) throw new Error(`Wear state "${e}" already exists`);
@@ -333,7 +333,7 @@ function nn(e, n) {
 var vt = (e, n) => Object.prototype.hasOwnProperty.call(e, n);
 function Je(e = {}) {
   (!e || typeof e != "object") && (e = {});
-  let n = vt(Re, e.type) ? e.type : "typed", t = Re[n], f = typeof e.stamp == "string" && e.stamp.trim() ? e.stamp.trim() : e.stamp && typeof e.stamp == "object" ? {
+  let n = vt(Pe, e.type) ? e.type : "typed", t = Pe[n], f = typeof e.stamp == "string" && e.stamp.trim() ? e.stamp.trim() : e.stamp && typeof e.stamp == "object" ? {
     text: typeof e.stamp.text == "string" && e.stamp.text.trim() ? e.stamp.text.trim() : "RECEIVED",
     ...typeof e.stamp.color == "string" && e.stamp.color.trim() ? { color: e.stamp.color.trim() } : {},
     ...typeof e.stamp.angle == "number" && Number.isFinite(e.stamp.angle) ? { angle: e.stamp.angle } : {},
@@ -347,13 +347,13 @@ function Je(e = {}) {
     back: typeof e.back == "string" ? e.back : "",
     seed: Number.isFinite(e.seed) ? Math.trunc(e.seed) : 7,
     // 0 is a valid seed (rng starts from 1 either way)
-    open: e.open === "drag" ? "drag" : e.open === "flat" ? "flat" : "auto",
+    open: e.open === "drag" || e.open === "flat" ? e.open : "auto",
     hiddenInk: typeof e.hiddenInk == "string" ? e.hiddenInk : "",
     burnAfterReading: !!e.burnAfterReading,
     burn: Nn.includes(e.burn) ? e.burn : "corner",
     image: e.image || "",
     address: typeof e.address == "string" ? e.address : Un,
-    letter: vt(Re, e.letter) && e.letter !== "envelope" ? e.letter : "typed",
+    letter: vt(Pe, e.letter) && e.letter !== "envelope" ? e.letter : "typed",
     // the word of the 'stamp' state (drawn in capitals)
     stamp: f
   };
@@ -1698,22 +1698,22 @@ function tt(e, n = {}) {
   e.addEventListener("webglcontextlost", c), e.addEventListener("webglcontextrestored", y);
   function w(S, T, D, G, L, j, O) {
     let Z = [];
-    for (let H = 0; H <= G; H++) Z.push(S + (T - S) * H / G);
-    j.forEach((H) => {
-      H > S + 1e-6 && H < T - 1e-6 && Z.push(H);
-    }), Z.sort((H, fe) => H - fe);
+    for (let V = 0; V <= G; V++) Z.push(S + (T - S) * V / G);
+    j.forEach((V) => {
+      V > S + 1e-6 && V < T - 1e-6 && Z.push(V);
+    }), Z.sort((V, fe) => V - fe);
     let z = [];
-    for (let H = 0; H <= L; H++) z.push(-D + 2 * D * H / L);
-    O.forEach((H) => {
-      H > -D + 1e-6 && H < D - 1e-6 && !z.some((fe) => Math.abs(fe - H) < 1e-6) && z.push(H);
-    }), z.sort((H, fe) => H - fe);
+    for (let V = 0; V <= L; V++) z.push(-D + 2 * D * V / L);
+    O.forEach((V) => {
+      V > -D + 1e-6 && V < D - 1e-6 && !z.some((fe) => Math.abs(fe - V) < 1e-6) && z.push(V);
+    }), z.sort((V, fe) => V - fe);
     let te = Z.length, W = z.length, Q = new Float32Array(te * W * 2), ee = 0;
-    for (let H = 0; H < W; H++) for (let fe = 0; fe < te; fe++)
-      Q[ee++] = Z[fe], Q[ee++] = z[H];
+    for (let V = 0; V < W; V++) for (let fe = 0; fe < te; fe++)
+      Q[ee++] = Z[fe], Q[ee++] = z[V];
     let K = new Uint16Array((te - 1) * (W - 1) * 6);
     ee = 0;
-    for (let H = 0; H < W - 1; H++) for (let fe = 0; fe < te - 1; fe++) {
-      let we = H * te + fe, Ve = we + 1, Ne = we + te, He = Ne + 1;
+    for (let V = 0; V < W - 1; V++) for (let fe = 0; fe < te - 1; fe++) {
+      let we = V * te + fe, Ve = we + 1, Ne = we + te, He = Ne + 1;
       K[ee++] = we, K[ee++] = Ve, K[ee++] = He, K[ee++] = we, K[ee++] = He, K[ee++] = Ne;
     }
     let de = t.createVertexArray();
@@ -1741,7 +1741,7 @@ function tt(e, n = {}) {
     }), P);
   }
   async function A(S) {
-    let T = Je(S), D = { ...Re[T.type] };
+    let T = Je(S), D = { ...Pe[T.type] };
     if (T.color) {
       let C = De(T.color);
       C && (D.color = C);
@@ -1766,14 +1766,14 @@ function tt(e, n = {}) {
     let L = D.w / 2, j = D.h / 2, O = vo(T.shape, D), Z = Math.round(512 * D.w / 0.84), z = Math.round(Z * D.h / D.w), te = ve.get("opens." + T.id, 0), W = ne(T.seed * 7 + 1), Q = D.stub ? L - D.w * D.stub : null, ee = D.body ? -j + D.body : 0, K = Math.max(16, Math.round(Math.sqrt(15e3 * D.w / D.h))), de = Math.max(16, Math.round(K * D.h / D.w)), re = [0], he = [0, -D.h / 6 * 1.08, D.h / 6, ee];
     T.shape === "accordion" && re.push(-D.w / 6, D.w / 6);
     let Fe = [1, 2, 4].map((C) => {
-      let q = (Pe) => C > 1 ? Pe.flatMap((Ge) => [Ge - 0.03, Ge, Ge + 0.03]) : Pe, V = Math.max(4, Math.round(K / C)), ue = Math.max(4, Math.round(de / C)), ce = q(re), oe = q(he);
-      if (Q === null) return [w(-L, L, j, V, ue, ce, oe)];
-      let pe = Math.min(V - 1, Math.max(1, Math.round(V * (Q + L) / D.w)));
-      return [w(-L, Q, j, pe, ue, ce, oe), w(Q, L, j, V - pe, ue, ce, oe)];
-    }), H = !(T.back || T.type === "notebook" || T.type === "form" || T.type === "envelope" || T.type === "newspaper" || T.type === "postcard" || T.type === "blueprint" || ["coffee", "water", "prints", "aged", "wine", "ink", "foxing", "faded", "staple", "grease", "dogear", "damp", "clip"].some((C) => T.states.includes(C))), fe = To(T), we = !(T.type === "notebook" || T.type === "form" || T.type === "envelope" || T.type === "punchcard" || T.type === "parchment" || T.type === "postcard" || T.states.includes("aged") || T.states.includes("torn") || fe), [Ve, Ne, He, h] = await Promise.all([
+      let q = (ke) => C > 1 ? ke.flatMap((Ge) => [Ge - 0.03, Ge, Ge + 0.03]) : ke, H = Math.max(4, Math.round(K / C)), ue = Math.max(4, Math.round(de / C)), ce = q(re), oe = q(he);
+      if (Q === null) return [w(-L, L, j, H, ue, ce, oe)];
+      let pe = Math.min(H - 1, Math.max(1, Math.round(H * (Q + L) / D.w)));
+      return [w(-L, Q, j, pe, ue, ce, oe), w(Q, L, j, H - pe, ue, ce, oe)];
+    }), V = !(T.back || T.type === "notebook" || T.type === "form" || T.type === "envelope" || T.type === "newspaper" || T.type === "postcard" || T.type === "blueprint" || ["coffee", "water", "prints", "aged", "wine", "ink", "foxing", "faded", "staple", "grease", "dogear", "damp", "clip"].some((C) => T.states.includes(C))), fe = To(T), we = !(T.type === "notebook" || T.type === "form" || T.type === "envelope" || T.type === "punchcard" || T.type === "parchment" || T.type === "postcard" || T.states.includes("aged") || T.states.includes("torn") || fe), [Ve, Ne, He, h] = await Promise.all([
       Mt.run("creases", [{ seed: T.seed, shape: T.shape, w: D.w, h: D.h, card: !!D.card, foldY: ee, states: T.states }, Z, z]),
       it(T, D, "front", te),
-      H ? null : it(T, D, "back", te),
+      V ? null : it(T, D, "back", te),
       we ? null : Yt(T, D, fe)
     ]), v = sn(T, Z, z), R = new Float32Array(Z * z * 2);
     for (let C = 0; C < Z * z; C++)
@@ -1792,14 +1792,14 @@ function tt(e, n = {}) {
       openings: te,
       tH: M(R, { float: !0, w: Z, h: z }),
       tPF: M(Ne, { mip: !0 }),
-      tPB: H ? k() : M(He, { mip: !0 }),
+      tPB: V ? k() : M(He, { mip: !0 }),
       tFx: we ? I() : M(h.canvas, {}),
       burnPts: we ? null : h.burnPts,
       // which burn field the effects hold: 'burn' (sparks, can burn away), 'singed' (rim only) or 'none' (ensureBurn adds one)
       fxBurn: fe || "none",
-      backEmpty: H,
+      backEmpty: V,
       // estimated texture memory (front and back with mipmaps, effects, creases in RG16F)
-      bytes: Math.round(Ne.width * Ne.height * 4 * 1.33 * (H ? 1 : 2) + (we ? 0 : h.canvas.width * h.canvas.height * 4) + Z * z * 4),
+      bytes: Math.round(Ne.width * Ne.height * 4 * 1.33 * (V ? 1 : 2) + (we ? 0 : h.canvas.width * h.canvas.height * 4) + Z * z * 4),
       // folded and elongated papers stay almost facing the camera; crumpled ones may spin freely
       pose: O.shape >= 3 ? [-0.22 + W() * 0.18, -0.2 + W() * 0.4, -0.45 + W() * 0.9] : _ ? [-0.15 + W() * 0.15, -0.15 + W() * 0.3, -0.6 + W() * 1.2] : [-0.3 + W() * 0.25, -0.35 + W() * 0.7, W() * 6.28],
       seedA: W() * 6.28,
@@ -2017,32 +2017,32 @@ var yn = {
     try {
       let oe = getComputedStyle(h);
       if (oe.transform && oe.transform !== "none") {
-        let Pe = new DOMMatrixReadOnly(oe.transform);
-        R = Math.atan2(Pe.b, Pe.a);
+        let ke = new DOMMatrixReadOnly(oe.transform);
+        R = Math.atan2(ke.b, ke.a);
       }
       let pe = /^(-?[\d.]+)deg$/.exec(oe.rotate || "");
       pe && (R += +pe[1] * Math.PI / 180);
     } catch {
     }
-    let _ = Math.abs(Math.cos(R)), N = Math.abs(Math.sin(R)), C = _ * _ - N * N, q = v.width, V = v.height;
-    C > 0.3 && (q = (_ * v.width - N * v.height) / C, V = (_ * v.height - N * v.width) / C), (!(q > 0) || !(V > 0)) && (q = v.width, V = v.height, R = 0);
+    let _ = Math.abs(Math.cos(R)), N = Math.abs(Math.sin(R)), C = _ * _ - N * N, q = v.width, H = v.height;
+    C > 0.3 && (q = (_ * v.width - N * v.height) / C, H = (_ * v.height - N * v.width) / C), (!(q > 0) || !(H > 0)) && (q = v.width, H = v.height, R = 0);
     let ue = v.left + v.width / 2, ce = v.top + v.height / 2;
-    return { left: ue - q / 2, top: ce - V / 2, width: q, height: V, ang: R };
+    return { left: ue - q / 2, top: ce - H / 2, width: q, height: H, ang: R };
   }
   function ie(h) {
-    let v = s.P, R = o.clientWidth, _ = o.clientHeight, N = _ / (2 * Ie * Math.tan(Ae / 2)), C = s.from, q = C.left + C.width / 2, V = C.top + C.height / 2, ue = (q - R / 2) / N, ce = -(V - _ / 2) / N, oe = 0.9 * C.width / ((s.ext0 || v.extent) * N), pe = v.cfg.type === "envelope", Pe = pe ? Math.min(0.5 * _ / (v.T.body * N), 0.7 * R / (v.w * N)) : Math.min(0.86 * _ / (v.h * N), 0.9 * R / (v.w * N)), Ge = v.letter, En = Ge ? Math.min(0.86 * _ / (Ge.h * N), 0.9 * R / (Ge.w * N)) : Pe, Ue = n ? 1 : s.tf, Vt = me($(pe ? s.p * 2 : s.p)), Sn = Math.hypot(ue, ce), Ht = (1 - Ue) * (1 - Ue), $t = 2 * (1 - Ue) * Ue, Mn = s.arc || 0.24, wn = Ht * ue + $t * ue * 0.5, _t = Ht * ce + $t * (ce * 0.5 + Mn * Sn), dt = v.F, kn = dt.shape === 0 && dt.squash > 0.5 ? 1 : dt.shape === 1 || dt.shape === 2 ? 0.8 : 0.45, Rn = n ? 0 : me(Ue) * kn, Pn = [0.55, 1.15, 0.35], An = [0, 0, -0.02], ht = v.pose.map((ke, Jt) => (ke + Pn[Jt] * Rn) * (1 - Vt) + An[Jt] * Vt);
+    let v = s.P, R = o.clientWidth, _ = o.clientHeight, N = _ / (2 * Ie * Math.tan(Ae / 2)), C = s.from, q = C.left + C.width / 2, H = C.top + C.height / 2, ue = (q - R / 2) / N, ce = -(H - _ / 2) / N, oe = 0.9 * C.width / ((s.ext0 || v.extent) * N), pe = v.cfg.type === "envelope", ke = pe ? Math.min(0.5 * _ / (v.T.body * N), 0.7 * R / (v.w * N)) : Math.min(0.86 * _ / (v.h * N), 0.9 * R / (v.w * N)), Ge = v.letter, En = Ge ? Math.min(0.86 * _ / (Ge.h * N), 0.9 * R / (Ge.w * N)) : ke, Ue = n ? 1 : s.tf, Vt = me($(pe ? s.p * 2 : s.p)), Sn = Math.hypot(ue, ce), Ht = (1 - Ue) * (1 - Ue), $t = 2 * (1 - Ue) * Ue, Mn = s.arc || 0.24, wn = Ht * ue + $t * ue * 0.5, _t = Ht * ce + $t * (ce * 0.5 + Mn * Sn), dt = v.F, kn = dt.shape === 0 && dt.squash > 0.5 ? 1 : dt.shape === 1 || dt.shape === 2 ? 0.8 : 0.45, Rn = n ? 0 : me(Ue) * kn, Pn = [0.55, 1.15, 0.35], An = [0, 0, -0.02], ht = v.pose.map((Re, Jt) => (Re + Pn[Jt] * Rn) * (1 - Vt) + An[Jt] * Vt);
     C.ang && (ht[2] -= C.ang * (1 - me(Ue)));
-    let Ft = oe + (Pe - oe) * Math.pow(Ue, 1.25), jt = 0.9 * C.width / N, Kt = s.pre ?? 1, nt = s.bounce ?? 1, ct = s.settle ?? 1;
+    let Ft = oe + (ke - oe) * Math.pow(Ue, 1.25), jt = 0.9 * C.width / N, Kt = s.pre ?? 1, nt = s.bounce ?? 1, ct = s.settle ?? 1;
     if (Kt < 1) {
-      let ke = Math.sin(Math.PI * Kt);
-      Ft *= 1 + 0.12 * ke, _t += ke * 0.16 * jt;
+      let Re = Math.sin(Math.PI * Kt);
+      Ft *= 1 + 0.12 * Re, _t += Re * 0.16 * jt;
     }
     if (nt < 1) {
-      let ke = (1 - nt) * (1 - nt);
-      _t += Math.abs(Math.sin(2 * Math.PI * nt)) * ke * 0.4 * jt, ht[2] += 0.18 * Math.sin(2 * Math.PI * nt) * ke;
+      let Re = (1 - nt) * (1 - nt);
+      _t += Math.abs(Math.sin(2 * Math.PI * nt)) * Re * 0.4 * jt, ht[2] += 0.18 * Math.sin(2 * Math.PI * nt) * Re;
     }
     let Lt = ct < 1 ? Math.sin(Math.PI * 2.5 * ct) * (1 - ct) * (1 - ct) : 0, xt = [0.05 * Lt, 0.022 * Lt, 0];
-    for (let ke = 0; ke < 3; ke++) ht[ke] += xt[ke];
+    for (let Re = 0; Re < 3; Re++) ht[Re] += xt[Re];
     return Ft *= 1 + 0.01 * Lt, { cx: wn, cy: _t, sc: Ft, scLetter: En, rot: ht, adjust: xt, lift: Math.sin(Math.PI * Ue), time: h / 1e3, ppu: N, vw: R, vh: _, vhU: _ / N, L: et, lampPos: s.lampPos, lamp: s.lamp || 0, lampR: 0.3 * _ / N };
   }
   function be(h = performance.now()) {
@@ -2093,26 +2093,26 @@ var yn = {
     ve.set("opens." + v.cfg.id, R), (v.hasRedaction || v.letter && v.letter.hasRedaction) && requestAnimationFrame(() => {
       s && s.P === v && Promise.all([v.hasRedaction && t.refreshPrint(v), v.letter && v.letter.hasRedaction && t.refreshPrint(v.letter)]).then(J, J);
     });
-    let _ = v.cfg.open === "flat", N = _ ? 1 : h.opened ? st(v) : 0;
-    s = { P: v, ent: h, from: x(h.btn), tf: 0, p: N, ext0: Qe(v, N), f: 0, tear: 0, tw: [], phase: "opening", dragging: !1, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 }, b.clear(), h.btn.classList.add("active"), document.body.classList.add("crumple-open"), o.style.display = "block", o.style.pointerEvents = "auto", r.classList.add("on"), a.classList.add("on"), a.setAttribute("aria-label", Re[v.cfg.type].name), l.focus({ preventScroll: !0 }), u.hidden = v.stubX === null || v.torn, d.replaceChildren(), H(v.cfg.text, d), v.cfg.back && (d.append(`
+    let _ = v.cfg.open === "flat", N = 0;
+    _ ? N = 1 : h.opened && (N = st(v)), s = { P: v, ent: h, from: x(h.btn), tf: 0, p: N, ext0: Qe(v, N), f: 0, tear: 0, tw: [], phase: "opening", dragging: !1, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 }, b.clear(), h.btn.classList.add("active"), document.body.classList.add("crumple-open"), o.style.display = "block", o.style.pointerEvents = "auto", r.classList.add("on"), a.classList.add("on"), a.setAttribute("aria-label", Pe[v.cfg.type].name), l.focus({ preventScroll: !0 }), u.hidden = v.stubX === null || v.torn, d.replaceChildren(), V(v.cfg.text, d), v.cfg.back && (d.append(`
 
 \u2014 ` + e.labels.back + ` \u2014
-`), H(v.cfg.back, d));
-    let C = v.cfg.open === "drag", q = v.cfg.type === "envelope", V = () => {
+`), V(v.cfg.back, d));
+    let C = v.cfg.open === "drag", q = v.cfg.type === "envelope", H = () => {
       s && (s.phase = "open", C && s.p < 0.5 && p.classList.add("on"));
     };
     if (n)
       o.style.opacity = "0", requestAnimationFrame(() => {
         o.style.opacity = "1";
-      }), s.tf = 1, s.phase = "open", _ || (C ? p.classList.add("on") : (ge(s, "p", 1, X * (q ? 1.6 : 1), $e), le.play("uncrumple", X, 0, { type: v.cfg.type, gsm: v.cfg.gsm })));
+      }), s.tf = 1, s.phase = "open", C ? p.classList.add("on") : _ || (ge(s, "p", 1, X * (q ? 1.6 : 1), $e), le.play("uncrumple", X, 0, { type: v.cfg.type, gsm: v.cfg.gsm }));
     else {
       s.pre = 0, s.arc = 0.24;
       let ce = I * 0.55, oe = q ? B * 1.85 : B, pe = () => {
         s && s.phase !== "closing" && (s.settle = 0, ge(s, "settle", 1, 0.9, Se), J());
       };
-      ge(s, "pre", 1, I, Se), ge(s, "tf", 1, F, Qt, ce, _ ? () => {
-        V(), pe();
-      } : V), !C && !_ && (ge(s, "p", 1, oe, q ? je : gt(v), ce + P, pe), le.play(q ? "seal" : "uncrumple", oe, ce + P, { type: v.cfg.type, gsm: v.cfg.gsm }));
+      ge(s, "pre", 1, I, Se), ge(s, "tf", 1, F, Qt, ce, () => {
+        H(), _ && pe();
+      }), !C && !_ && (ge(s, "p", 1, oe, q ? je : gt(v), ce + P, pe), le.play(q ? "seal" : "uncrumple", oe, ce + P, { type: v.cfg.type, gsm: v.cfg.gsm }));
     }
     v.front0 > -0.5 && le.play("fire", 2.5, 0.6), e.remember && ve.set("opened." + v.cfg.id, !0), qe(h.btn, "open", { id: v.cfg.id, openings: R }), J();
     let { scene: ue } = be();
@@ -2132,8 +2132,8 @@ var yn = {
       return;
     }
     Ye(), s.phase = "closing", s.dragging = !1, s.lampOn = 0, s.from = x(s.ent.btn), r.classList.remove("on"), a.classList.remove("on"), p.classList.remove("on"), o.style.pointerEvents = "none", s.tw = s.tw.filter((N) => N.key !== "settle"), s.settle = 1;
-    let h = s.P.cfg.type === "envelope", v = s.P.cfg.open === "flat" ? 1 : _e(s.P.cfg.id) ? st(s.P) : 0;
-    s.tf > 0.999 && (s.ext0 = Qe(s.P, v));
+    let h = s.P.cfg.type === "envelope", v = 0;
+    s.P.cfg.open === "flat" ? v = 1 : _e(s.P.cfg.id) && (v = st(s.P)), s.tf > 0.999 && (s.ext0 = Qe(s.P, v));
     let R = n ? 0.6 : h ? 1.9 : 0.85, _ = R * Math.max(0.35, s.p - v);
     if (s.f > 0 && ge(s, "f", 0, 0.45, Be), s.p > v + 0.02 && le.play("crumple", _, 0, { type: s.P.cfg.type, gsm: s.P.cfg.gsm }), ge(s, "p", v, _, h ? je : bt(s.P)), n) ge(s, "tf", 1, R, Se, 0, G);
     else {
@@ -2181,7 +2181,7 @@ var yn = {
     A();
     let N = w.get(v);
     N && z(N);
-    let C = y.find((V) => V.cfg.id === R.id);
+    let C = y.find((H) => H.cfg.id === R.id);
     C && (console.warn(`crumple: id "${R.id}" is already attached, the previous paper is detached`), z(C)), y.push(h), w.set(v, h), v.classList.add("crumple-trigger"), v.getAttribute("aria-label") || (v.setAttribute("aria-label", e.labels.open), h.madeLabel = !0), ve.get("destroyed." + R.id, !1) && (v.hidden = !0, h.destroyed = !0), h.opened = _e(R.id), ae(h.off, v, "click", async () => {
       await K(h) ? Xe(h) : fe(h);
     });
@@ -2190,10 +2190,10 @@ var yn = {
       q || (q = document.createElement("img"), q.alt = "", v.appendChild(q), h.madeImg = !0), q.onerror = () => {
         h.opts = {}, q.onerror = null, te(h);
       }, q.src = h.opened && _.snapshotOpened ? _.snapshotOpened : _.snapshot;
-      let V = () => {
+      let H = () => {
         W(() => K(h));
       };
-      ["pointerenter", "focus", "touchstart"].forEach((ue) => ae(h.off, v, ue, V, { once: !0, passive: !0 })), ae(h.off, v, "pointerdown", () => K(h), { passive: !0 });
+      ["pointerenter", "focus", "touchstart"].forEach((ue) => ae(h.off, v, ue, H, { once: !0, passive: !0 })), ae(h.off, v, "pointerdown", () => K(h), { passive: !0 });
     } else te(h);
   }
   function z(h) {
@@ -2271,46 +2271,46 @@ var yn = {
       ve.remove("opened." + v.cfg.id), !(!v.opened || v.destroyed) && (h = !0, he(v), v.btn.classList.remove("recrumple"), v.btn.offsetWidth, v.btn.classList.add("recrumple"));
     }), h && le.play("crumple", 0.9);
   }
-  function H(h, v) {
+  function V(h, v) {
     let R = !1;
     h.split(`
 `).forEach((_, N) => {
       let C = _.startsWith("# ");
       N && !C && !R && v.append(`
 `), R = C;
-      let q = C ? _.slice(2) : _, V = C ? document.createElement("span") : v;
-      C && (V.className = "crumple-h");
+      let q = C ? _.slice(2) : _, H = C ? document.createElement("span") : v;
+      C && (H.className = "crumple-h");
       let ue = /~~([^~\n]+)~~(?:\{([^}\n]+)\})?|\[\[([^\]\n]+)\]\]/g, ce = 0, oe;
       for (; oe = ue.exec(q); ) {
-        if (oe.index > ce && V.append(q.slice(ce, oe.index)), oe[3] !== void 0) {
+        if (oe.index > ce && H.append(q.slice(ce, oe.index)), oe[3] !== void 0) {
           let pe = document.createElement("span");
-          pe.className = "crumple-redact", pe.setAttribute("role", "img"), pe.setAttribute("aria-label", "redacted"), pe.style.width = Math.max(3, oe[3].length * 0.5) + "em", V.append(pe);
+          pe.className = "crumple-redact", pe.setAttribute("role", "img"), pe.setAttribute("aria-label", "redacted"), pe.style.width = Math.max(3, oe[3].length * 0.5) + "em", H.append(pe);
         } else {
           let pe = document.createElement("del");
-          if (pe.textContent = oe[1], V.append(pe), oe[2] !== void 0) {
-            let Pe = document.createElement("ins");
-            Pe.textContent = oe[2], V.append(Pe);
+          if (pe.textContent = oe[1], H.append(pe), oe[2] !== void 0) {
+            let ke = document.createElement("ins");
+            ke.textContent = oe[2], H.append(ke);
           }
         }
         ce = ue.lastIndex;
       }
-      ce < q.length && V.append(q.slice(ce)), C && v.append(V);
+      ce < q.length && H.append(q.slice(ce)), C && v.append(H);
     });
   }
   function fe(h) {
     A();
-    let v = Re[h.cfg.type], _ = (h.cfg.color ? De(h.cfg.color) : null) || v.color, N = (V) => Math.round(_[V] * 255), C = document.createElement("div");
+    let v = Pe[h.cfg.type], _ = (h.cfg.color ? De(h.cfg.color) : null) || v.color, N = (H) => Math.round(_[H] * 255), C = document.createElement("div");
     if (C.className = "sheet", C.style.background = `rgb(${N(0)},${N(1)},${N(2)})`, C.style.fontFamily = `"${v.font}", "Courier Prime", monospace`, h.opts.snapshotOpened) {
-      let V = document.createElement("img");
-      V.src = h.opts.snapshotOpened, V.alt = "", C.appendChild(V);
+      let H = document.createElement("img");
+      H.src = h.opts.snapshotOpened, H.alt = "", C.appendChild(H);
     }
-    H(h.cfg.text, C), h.cfg.back && (C.append(`
+    V(h.cfg.text, C), h.cfg.back && (C.append(`
 
 \u2014 ` + e.labels.back + ` \u2014
-`), H(h.cfg.back, C));
+`), V(h.cfg.back, C));
     let q = document.createElement("button");
-    q.type = "button", q.textContent = e.labels.close, q.addEventListener("click", we), m.setAttribute("aria-label", v.name), m.replaceChildren(C, q), m.classList.add("on"), document.body?.classList.add("crumple-open"), q.focus(), m.onclick = (V) => {
-      V.target === m && we();
+    q.type = "button", q.textContent = e.labels.close, q.addEventListener("click", we), m.setAttribute("aria-label", v.name), m.replaceChildren(C, q), m.classList.add("on"), document.body?.classList.add("crumple-open"), q.focus(), m.onclick = (H) => {
+      H.target === m && we();
     }, m._ent = h, qe(h.btn, "open", { id: h.cfg.id, fallback: !0 });
   }
   function we() {
@@ -2359,8 +2359,8 @@ var yn = {
     async frame(h, v, R, _ = 0, N = 0, C) {
       let q = y[h];
       await K(q), C !== void 0 && await t.ensureBurn(q.P), cancelAnimationFrame(E), E = 0, Y(), s = { P: q.P, ent: q, from: x(q.btn), tf: v, p: R, f: _, tear: N, tw: [], phase: "open", burnOpen: 0 }, C !== void 0 && (s.destroy = C), o.style.display = "block", r.classList.add("on"), y.forEach((ue) => ue.btn.classList.toggle("active", ue === q));
-      let { scene: V } = be();
-      t.draw(V.items, V.shadow, null);
+      let { scene: H } = be();
+      t.draw(H.items, H.shadow, null);
     },
     // debugging/testing: lights the flashlight at screen (x, y) and draws
     flashlight(h, v) {

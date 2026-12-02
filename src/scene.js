@@ -246,7 +246,9 @@ body.crumple-open{overflow:hidden;touch-action:none}
     // open: 'flat' is a sheet that is already open where it sits (a photo pinned to a board, a print on a desk): it flies
     // to the center open, can be flipped, and flies back open. No unfolding and no crumpling sound either way
     const flat = P.cfg.open === 'flat';
-    const p0 = flat ? 1 : ent.opened ? openAmount(P) : 0;
+    let p0 = 0;
+    if (flat) p0 = 1;
+    else if (ent.opened) p0 = openAmount(P);
     A = { P, ent, from: spot(ent.btn), tf: 0, p: p0, ext0: extentAt(P, p0), f: 0, tear: 0, tw: [], phase: 'opening', dragging: false, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 };
     parts.clear();
     ent.btn.classList.add('active');
@@ -270,14 +272,16 @@ body.crumple-open{overflow:hidden;touch-action:none}
     if (reduce) {
       cv.style.opacity = '0'; requestAnimationFrame(() => { cv.style.opacity = '1'; });
       A.tf = 1; A.phase = 'open';
-      if (flat) { /* already open */ } else if (!manual) { tween(A, 'p', 1, T_RED * (env ? 1.6 : 1), easeOut); Sound.play('uncrumple', T_RED, 0, { type: P.cfg.type, gsm: P.cfg.gsm }); } else hint.classList.add('on');
+      if (manual) hint.classList.add('on');
+      else if (!flat) { tween(A, 'p', 1, T_RED * (env ? 1.6 : 1), easeOut); Sound.play('uncrumple', T_RED, 0, { type: P.cfg.type, gsm: P.cfg.gsm }); }
     } else {
       // a little hop in place, the arc flight, and the unfolding starting mid-air; at the end the sheet settles
       A.pre = 0; A.arc = 0.24;
       const t0 = T_PRE * 0.55, dur = env ? T_UNF * 1.85 : T_UNF;
       const settle = () => { if (A && A.phase !== 'closing') { A.settle = 0; tween(A, 'settle', 1, 0.9, linear); kick(); } };
       tween(A, 'pre', 1, T_PRE, linear);
-      tween(A, 'tf', 1, T_FLY, easeFly, t0, flat ? () => { ready(); settle(); } : ready);
+      const arrive = () => { ready(); if (flat) settle(); };
+      tween(A, 'tf', 1, T_FLY, easeFly, t0, arrive);
       if (!manual && !flat) {
         tween(A, 'p', 1, dur, env ? easeSoft : easeOpen(P), t0 + T_UNF0, settle);
         Sound.play(env ? 'seal' : 'uncrumple', dur, t0 + T_UNF0, { type: P.cfg.type, gsm: P.cfg.gsm });
@@ -322,7 +326,9 @@ body.crumple-open{overflow:hidden;touch-action:none}
     cv.style.pointerEvents = 'none';
     A.tw = A.tw.filter((t) => t.key !== 'settle'); A.settle = 1;
     const env = A.P.cfg.type === 'envelope';
-    const pEnd = A.P.cfg.open === 'flat' ? 1 : remembered(A.P.cfg.id) ? openAmount(A.P) : 0;
+    let pEnd = 0;
+    if (A.P.cfg.open === 'flat') pEnd = 1;
+    else if (remembered(A.P.cfg.id)) pEnd = openAmount(A.P);
     if (A.tf > 0.999) A.ext0 = extentAt(A.P, pEnd);
     const tp = reduce ? 0.6 : env ? 1.9 : 0.85, dur = tp * Math.max(0.35, A.p - pEnd);
     if (A.f > 0) tween(A, 'f', 0, 0.45, easeIO);
