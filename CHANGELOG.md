@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-02
+
 ### Added
 
 - `open: 'flat'`: a sheet that is already open where it sits (a photo pinned to a board, a print on a desk). It flies to the center open, can be flipped, and flies back open, with no unfolding, no crumpling and no paper sounds.
