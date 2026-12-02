@@ -22,7 +22,7 @@ export interface PaperConfig {
   back?: string;
   seed?: number;
   /** 'auto' unfolds by itself; 'drag' waits for the reader to drag or pinch it open. */
-  open?: 'auto' | 'drag';
+  open?: 'auto' | 'drag' | 'flat';
   /** Indented writing, visible only under grazing light (the flashlight). */
   hiddenInk?: string;
   /** On close the paper burns away for good (remembered in localStorage). */

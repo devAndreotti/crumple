@@ -62,6 +62,7 @@ test('normalize(): seed, open and envelope handling', () => {
   assert.equal(normalize({ seed: 'x' }).seed, 7);
   assert.equal(normalize({ seed: 3.9 }).seed, 3);
   assert.equal(normalize({ open: 'drag' }).open, 'drag');
+  assert.equal(normalize({ open: 'flat' }).open, 'flat');
   assert.equal(normalize({ open: 'yes' }).open, 'auto');
   assert.equal(normalize({ type: 'envelope' }).shape, 'envelope');
   assert.equal(normalize({ type: 'envelope', shape: 'ball' }).shape, 'envelope');

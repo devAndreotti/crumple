@@ -15,7 +15,7 @@ function Oe(e) {
   };
   return (r, a) => (o(r, a, 0) * 0.5 + o(r * 2, a * 2, 1) * 0.25 + o(r * 4, a * 4, 2) * 0.125 + o(r * 8, a * 8, 3) * 0.0625) / 0.9375;
 }
-var $ = (e, n = 0, t = 1) => Math.min(t, Math.max(n, e)), he = (e) => e * e * (3 - 2 * e), tt = (e, n, t) => e + (n - e) * t, Be = (e) => e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, $e = (e) => 1 - (1 - e) * (1 - e), Dt = (e) => 0.5 * he(e) + 0.5 * $e(e), Se = (e) => e, Kt = (e) => 0.35 * he(e) + 0.65 * (1 - Math.pow(1 - e, 3)), xt = (e) => e * e * (1.6 - 0.6 * e), je = (e) => 0.55 * e + 0.45 * he(e), ht = (e) => e.F.shape === 0 ? (n) => 1 - Math.pow(1 - n, 2.3) : Dt, ct = (e) => e.F.shape === 0 ? (n) => 1 - Math.pow(1 - n, 2.2) : Be, Le = {
+var $ = (e, n = 0, t = 1) => Math.min(t, Math.max(n, e)), me = (e) => e * e * (3 - 2 * e), tt = (e, n, t) => e + (n - e) * t, Be = (e) => e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, $e = (e) => 1 - (1 - e) * (1 - e), Dt = (e) => 0.5 * me(e) + 0.5 * $e(e), Se = (e) => e, Kt = (e) => 0.35 * me(e) + 0.65 * (1 - Math.pow(1 - e, 3)), xt = (e) => e * e * (1.6 - 0.6 * e), je = (e) => 0.55 * e + 0.45 * me(e), ht = (e) => e.F.shape === 0 ? (n) => 1 - Math.pow(1 - n, 2.3) : Dt, ct = (e) => e.F.shape === 0 ? (n) => 1 - Math.pow(1 - n, 2.2) : Be, Le = {
   // base URL of the assets folder (textures); detected from the script URL when possible
   assets: /* @__PURE__ */ (() => {
     try {
@@ -311,7 +311,7 @@ function ot(e = {}) {
     back: typeof e.back == "string" ? e.back : "",
     seed: Number.isFinite(e.seed) ? Math.trunc(e.seed) : 7,
     // 0 is a valid seed (rng starts from 1 either way)
-    open: e.open === "drag" ? "drag" : "auto",
+    open: e.open === "drag" ? "drag" : e.open === "flat" ? "flat" : "auto",
     hiddenInk: typeof e.hiddenInk == "string" ? e.hiddenInk : "",
     burnAfterReading: !!e.burnAfterReading,
     burn: kn.includes(e.burn) ? e.burn : "corner",
@@ -338,14 +338,14 @@ function ot(e = {}) {
 function vt(e, n, t) {
   let f = ne(e.seed), o = () => f() < 0.5 ? -1 : 1, r = e.w / 2, a = e.h / 2, i = new Float32Array(n * t), u = n / e.w, l = t / e.h, p = (b, s, E) => Math.abs(b) < 1e-12 ? Math.abs(s) < E + 1e-9 ? [-1 / 0, 1 / 0] : [1 / 0, -1 / 0] : [Math.min((-E - s) / b, (E - s) / b), Math.max((-E - s) / b, (E - s) / b)], d = (b, s, E, k, I, F) => {
     F === void 0 && (F = f() * Math.PI), k === void 0 && (k = (f() * 2 - 1) * r, I = (f() * 2 - 1) * a);
-    let P = Math.cos(F), B = Math.sin(F), X = Math.abs(P) * b + s, A = Math.abs(B) * b + s, U = Math.max(0, Math.floor((k - X + r) * u)), Y = Math.min(n - 1, Math.ceil((k + X + r) * u)), x = Math.max(0, Math.floor((I - A + a) * l)), ie = Math.min(t - 1, Math.ceil((I + A + a) * l)), me = Math.min(0.08, b);
-    for (let be = x; be <= ie; be++) {
-      let Te = (be + 0.5) / l - a - I, [Ce, J] = p(-B, Te * P, s), [_e, Xe] = p(P, Te * B, b), Ye = Math.max(Ce, _e), S = Math.min(J, Xe), T = Math.max(U, Math.floor((Ye + r + k) * u - 1.5)), D = Math.min(Y, Math.ceil((S + r + k) * u + 0.5));
+    let P = Math.cos(F), B = Math.sin(F), X = Math.abs(P) * b + s, A = Math.abs(B) * b + s, U = Math.max(0, Math.floor((k - X + r) * u)), Y = Math.min(n - 1, Math.ceil((k + X + r) * u)), x = Math.max(0, Math.floor((I - A + a) * l)), ie = Math.min(t - 1, Math.ceil((I + A + a) * l)), be = Math.min(0.08, b);
+    for (let ye = x; ye <= ie; ye++) {
+      let Te = (ye + 0.5) / l - a - I, [Ce, J] = p(-B, Te * P, s), [_e, Xe] = p(P, Te * B, b), Ye = Math.max(Ce, _e), S = Math.min(J, Xe), T = Math.max(U, Math.floor((Ye + r + k) * u - 1.5)), D = Math.min(Y, Math.ceil((S + r + k) * u + 0.5));
       for (let G = T; G <= D; G++) {
         let L = (G + 0.5) / u - r - k, j = Math.abs(-L * B + Te * P);
         if (j >= s) continue;
         let O = Math.abs(L * P + Te * B);
-        O >= b || (i[be * n + G] += E * (1 - j / s) * Math.min(1, (b - O) / me));
+        O >= b || (i[ye * n + G] += E * (1 - j / s) * Math.min(1, (b - O) / be));
       }
     }
   }, m = e.shape === "quarters" || e.shape === "half" || e.shape === "thirds" || e.shape === "accordion" || e.shape === "triangle", g = m ? 0.18 : e.shape === "roll" ? 0.45 : e.shape === "twist" ? 0.55 : 1, c = m ? 0.35 : e.shape === "roll" || e.shape === "twist" ? 0.6 : 1;
@@ -1219,8 +1219,8 @@ async function Gt(e, n, t = null) {
     let F = Ee(32, 32), P = F.getContext("2d");
     P.strokeStyle = "#fff", P.lineWidth = 1, P.filter = "blur(0.8px)";
     let B = (X, A, U, Y, x) => {
-      let ie = X + U * x + (l() - 0.5) * 2, me = A + Y * x + (l() - 0.5) * 2, be = Math.floor(Math.min(X, ie)) - 8, Te = Math.floor(Math.min(A, me)) - 8;
-      P.clearRect(0, 0, 32, 32), P.beginPath(), P.moveTo(X - be, A - Te), P.lineTo(ie - be, me - Te), P.stroke(), u.save(), u.filter = "none", u.drawImage(F, be, Te), u.restore();
+      let ie = X + U * x + (l() - 0.5) * 2, be = A + Y * x + (l() - 0.5) * 2, ye = Math.floor(Math.min(X, ie)) - 8, Te = Math.floor(Math.min(A, be)) - 8;
+      P.clearRect(0, 0, 32, 32), P.beginPath(), P.moveTo(X - ye, A - Te), P.lineTo(ie - ye, be - Te), P.stroke(), u.save(), u.filter = "none", u.drawImage(F, ye, Te), u.restore();
     };
     for (let X = 2; X < f - 2; X += 3 + l() * 4)
       B(X, 2, (l() - 0.5) * 0.6, 1, 2 + l() * 4), B(X, o - 2, (l() - 0.5) * 0.6, -1, 2 + l() * 4);
@@ -1312,7 +1312,7 @@ function so(e) {
     gain: t
   };
 }
-var ue = /* @__PURE__ */ (() => {
+var fe = /* @__PURE__ */ (() => {
   let e = null, n = null, t = null, f = null, o = null, r = { freq: 420, q: 2.4, gain: 3.5 }, a = ve.get("sound", !1), i = {}, u = {};
   function l(M, b) {
     if (r = { ...M }, t && e) {
@@ -1423,7 +1423,7 @@ var ue = /* @__PURE__ */ (() => {
 })();
 
 // .build/motion.js
-function ce(e, n, t, f, o = Se, r = 0, a) {
+function ge(e, n, t, f, o = Se, r = 0, a) {
   e.tw = e.tw.filter((i) => i.key !== n), e.tw.push({ key: n, to: t, dur: Math.max(1e-3, f), ease: o, start: performance.now() + r * 1e3, from: null, done: a });
 }
 function wt(e, n) {
@@ -1441,11 +1441,11 @@ function at(e) {
   return n === 0 ? 0.42 : n === 2 ? 0.35 : 0.3;
 }
 function Ze(e, n) {
-  let t = he($(n));
+  let t = me($(n));
   return 2 * Math.max(e.F.ext[0] / 2 + (e.half[0] - e.F.ext[0] / 2) * t, e.F.ext[1] / 2 + (e.half[1] - e.F.ext[1] / 2) * t);
 }
 function pn(e, n) {
-  let t = he($(e.cfg.type === "envelope" ? n * 2 : n)), f = [0, 0, -0.02];
+  let t = me($(e.cfg.type === "envelope" ? n * 2 : n)), f = [0, 0, -0.02];
   return e.pose.map((o, r) => o * (1 - t) + f[r] * t);
 }
 function Qe(e, n, t) {
@@ -1454,15 +1454,15 @@ function Qe(e, n, t) {
     let s = { ...t, p: n.p, f: n.f, tear: n.tear, front: f(e, n.burnOpen || 0), destroy: n.destroy !== void 0, alpha: o };
     return { items: [{ P: e, st: s }], shadow: { P: e, st: s }, active: { P: e, st: s } };
   }
-  let r = e.letter, a = n.p, i = he($(a / 0.24)), u = he($((a - 0.14) / 0.36)), l = he($((a - 0.44) / 0.32)), p = $((a - 0.58) / 0.42), d = { ...t, p: i, f: n.f, tear: 0, cy: t.cy - l * t.vhU * 0.8, rot: [t.rot[0], t.rot[1], t.rot[2] + l * 0.45], front: f(e) }, m = -0.08 + u * 0.5, g = -0.035 * (1 - l), c = Math.PI * Be($(n.f)), y = [0, 0, -0.02], w = $(n.f) < 0.5 ? -1 : 1, M = { ...t, fold: w, cx: tt(d.cx, 0, l), cy: tt(d.cy, 0, l), sc: tt(d.sc, t.scLetter, l), rot: d.rot.map((s, E) => tt(s, y[E] + (t.adjust ? t.adjust[E] : 0), l)), local: [-Math.sin(c) * g, m * (1 - l), Math.cos(c) * g], p: Dt(p), f: n.f, tear: 0, front: f(r, n.burnOpen || 0), destroy: n.destroy !== void 0, alpha: o };
+  let r = e.letter, a = n.p, i = me($(a / 0.24)), u = me($((a - 0.14) / 0.36)), l = me($((a - 0.44) / 0.32)), p = $((a - 0.58) / 0.42), d = { ...t, p: i, f: n.f, tear: 0, cy: t.cy - l * t.vhU * 0.8, rot: [t.rot[0], t.rot[1], t.rot[2] + l * 0.45], front: f(e) }, m = -0.08 + u * 0.5, g = -0.035 * (1 - l), c = Math.PI * Be($(n.f)), y = [0, 0, -0.02], w = $(n.f) < 0.5 ? -1 : 1, M = { ...t, fold: w, cx: tt(d.cx, 0, l), cy: tt(d.cy, 0, l), sc: tt(d.sc, t.scLetter, l), rot: d.rot.map((s, E) => tt(s, y[E] + (t.adjust ? t.adjust[E] : 0), l)), local: [-Math.sin(c) * g, m * (1 - l), Math.cos(c) * g], p: Dt(p), f: n.f, tear: 0, front: f(r, n.burnOpen || 0), destroy: n.destroy !== void 0, alpha: o };
   return { items: l >= 0.999 ? [{ P: r, st: M }] : a < 0.01 ? [{ P: e, st: d }] : [{ P: e, st: d }, { P: r, st: M }], shadow: l < 0.5 ? { P: e, st: d } : { P: r, st: M }, active: l < 0.5 ? { P: e, st: d } : { P: r, st: M } };
 }
 function it(e, n, t, f, o, r = 0, a = 0) {
-  let i = he($(n.p)), u = (e.F.ext[0] / 2 + (e.half[0] - e.F.ext[0] / 2) * i) * n.sc * t * 1.1, l = (e.F.ext[1] / 2 + (e.half[1] - e.F.ext[1] / 2) * i) * n.sc * t * 1.1, p = r + f / 2 + n.cx * t, d = a + o / 2 - n.cy * t;
+  let i = me($(n.p)), u = (e.F.ext[0] / 2 + (e.half[0] - e.F.ext[0] / 2) * i) * n.sc * t * 1.1, l = (e.F.ext[1] / 2 + (e.half[1] - e.F.ext[1] / 2) * i) * n.sc * t * 1.1, p = r + f / 2 + n.cx * t, d = a + o / 2 - n.cy * t;
   return { cx: p, cy: d, x0: p - u, x1: p + u, y0: d - l, y1: d + l, w1: e.half[0] * 2 * n.sc * t, h1: e.half[1] * 2 * n.sc * t };
 }
 function kt(e, n, t, f) {
-  let { P: o, st: r } = t.active, a = n.p - (n.pPrev ?? n.p), i = he($(r.p)), u = (o.F.ext[0] / 2 + (o.half[0] - o.F.ext[0] / 2) * i) * r.sc, l = (o.F.ext[1] / 2 + (o.half[1] - o.F.ext[1] / 2) * i) * r.sc;
+  let { P: o, st: r } = t.active, a = n.p - (n.pPrev ?? n.p), i = me($(r.p)), u = (o.F.ext[0] / 2 + (o.half[0] - o.F.ext[0] / 2) * i) * r.sc, l = (o.F.ext[1] / 2 + (o.half[1] - o.F.ext[1] / 2) * i) * r.sc;
   if (a > 5e-4 && n.p > 0.12 && n.p < 0.97) {
     let d = Math.min(8, Math.round(a * 300));
     for (let m = 0; m < d; m++) e.emit({ x: r.cx + (Math.random() - 0.5) * 2 * u, y: r.cy + (Math.random() - 0.5) * 2 * l, z: 0.06 * r.sc, vx: (Math.random() - 0.5) * 0.05 * r.sc, vy: (Math.random() * 0.04 + 0.01) * r.sc, ay: -0.01 * r.sc, r: 0.93, g: 0.9, b: 0.84, a: 0.5, s: (5e-3 + Math.random() * 8e-3) * r.sc, t: 0, life: 1.2 + Math.random() * 0.9 });
@@ -1525,7 +1525,7 @@ function Rt(e, n) {
       if (Math.hypot(l.clientX - o.x, l.clientY - o.y) > 6 && (o.moved = !0), !o.moved) return;
       p.p = $(o.p0 + (Math.hypot(l.clientX - o.box.cx, l.clientY - o.box.cy) - o.r0) / g);
     }
-    Math.abs(p.p - o.last) > 0.035 && (ue.play("grain"), o.last = p.p), p.dragging = !0, n.redraw();
+    Math.abs(p.p - o.last) > 0.035 && (fe.play("grain"), o.last = p.p), p.dragging = !0, n.redraw();
   }, u = (l) => {
     if (!t.has(l.pointerId)) return;
     if (t.delete(l.pointerId), t.size === 1 && o) {
@@ -1544,7 +1544,7 @@ function Rt(e, n) {
         n.outside(l);
         return;
       }
-      d && (p.p >= 0.3 ? (ue.play("uncrumple", 0.4), ce(p, "p", 1, 0.45 * (1 - p.p) + 0.15, $e, 0, () => xe(12))) : (ue.play("crumple", 0.35), ce(p, "p", 0, 0.35 * p.p + 0.12, $e, 0, () => xe(18))), n.redraw());
+      d && (p.p >= 0.3 ? (fe.play("uncrumple", 0.4), ge(p, "p", 1, 0.45 * (1 - p.p) + 0.15, $e, 0, () => xe(12))) : (fe.play("crumple", 0.35), ge(p, "p", 0, 0.35 * p.p + 0.12, $e, 0, () => xe(18))), n.redraw());
     }
   };
   return [["pointerdown", a], ["pointermove", i], ["pointerup", u], ["pointercancel", u]].forEach(([l, p]) => ae(f, e, l, p)), () => f.splice(0).forEach((l) => l());
@@ -1680,14 +1680,14 @@ function lt(e, n = {}) {
       let we = H * te + le, Ve = we + 1, Ne = we + te, He = Ne + 1;
       K[ee++] = we, K[ee++] = Ve, K[ee++] = He, K[ee++] = we, K[ee++] = He, K[ee++] = Ne;
     }
-    let pe = t.createVertexArray();
-    t.bindVertexArray(pe);
-    let oe = t.createBuffer();
-    t.bindBuffer(t.ARRAY_BUFFER, oe), t.bufferData(t.ARRAY_BUFFER, Q, t.STATIC_DRAW);
-    let de = t.getAttribLocation(f.p, "aXY");
-    t.enableVertexAttribArray(de), t.vertexAttribPointer(de, 2, t.FLOAT, !1, 0, 0);
+    let de = t.createVertexArray();
+    t.bindVertexArray(de);
+    let re = t.createBuffer();
+    t.bindBuffer(t.ARRAY_BUFFER, re), t.bufferData(t.ARRAY_BUFFER, Q, t.STATIC_DRAW);
+    let he = t.getAttribLocation(f.p, "aXY");
+    t.enableVertexAttribArray(he), t.vertexAttribPointer(he, 2, t.FLOAT, !1, 0, 0);
     let Fe = t.createBuffer();
-    return t.bindBuffer(t.ELEMENT_ARRAY_BUFFER, Fe), t.bufferData(t.ELEMENT_ARRAY_BUFFER, K, t.STATIC_DRAW), t.bindVertexArray(null), { vao: pe, count: K.length, bufs: [oe, Fe] };
+    return t.bindBuffer(t.ELEMENT_ARRAY_BUFFER, Fe), t.bufferData(t.ELEMENT_ARRAY_BUFFER, K, t.STATIC_DRAW), t.bindVertexArray(null), { vao: de, count: K.length, bufs: [re, Fe] };
   }
   function M(S, T) {
     let D = t.createTexture();
@@ -1727,13 +1727,13 @@ function lt(e, n = {}) {
       ...T.wearIntensity !== void 0 ? { wearIntensity: T.wearIntensity } : {}
     }) : null;
     await Jt([D.font, "Caveat", "Courier Prime", "Special Elite"]);
-    let L = D.w / 2, j = D.h / 2, O = fo(T.shape, D), Z = Math.round(512 * D.w / 0.84), z = Math.round(Z * D.h / D.w), te = ve.get("opens." + T.id, 0), W = ne(T.seed * 7 + 1), Q = D.stub ? L - D.w * D.stub : null, ee = D.body ? -j + D.body : 0, K = Math.max(16, Math.round(Math.sqrt(15e3 * D.w / D.h))), pe = Math.max(16, Math.round(K * D.h / D.w)), oe = [0], de = [0, -D.h / 6 * 1.08, D.h / 6, ee];
-    T.shape === "accordion" && oe.push(-D.w / 6, D.w / 6);
+    let L = D.w / 2, j = D.h / 2, O = fo(T.shape, D), Z = Math.round(512 * D.w / 0.84), z = Math.round(Z * D.h / D.w), te = ve.get("opens." + T.id, 0), W = ne(T.seed * 7 + 1), Q = D.stub ? L - D.w * D.stub : null, ee = D.body ? -j + D.body : 0, K = Math.max(16, Math.round(Math.sqrt(15e3 * D.w / D.h))), de = Math.max(16, Math.round(K * D.h / D.w)), re = [0], he = [0, -D.h / 6 * 1.08, D.h / 6, ee];
+    T.shape === "accordion" && re.push(-D.w / 6, D.w / 6);
     let Fe = [1, 2, 4].map((C) => {
-      let q = (Re) => C > 1 ? Re.flatMap((Ge) => [Ge - 0.03, Ge, Ge + 0.03]) : Re, V = Math.max(4, Math.round(K / C)), fe = Math.max(4, Math.round(pe / C)), ge = q(oe), re = q(de);
-      if (Q === null) return [w(-L, L, j, V, fe, ge, re)];
-      let ye = Math.min(V - 1, Math.max(1, Math.round(V * (Q + L) / D.w)));
-      return [w(-L, Q, j, ye, fe, ge, re), w(Q, L, j, V - ye, fe, ge, re)];
+      let q = (Re) => C > 1 ? Re.flatMap((Ge) => [Ge - 0.03, Ge, Ge + 0.03]) : Re, V = Math.max(4, Math.round(K / C)), ue = Math.max(4, Math.round(de / C)), ce = q(re), oe = q(he);
+      if (Q === null) return [w(-L, L, j, V, ue, ce, oe)];
+      let pe = Math.min(V - 1, Math.max(1, Math.round(V * (Q + L) / D.w)));
+      return [w(-L, Q, j, pe, ue, ce, oe), w(Q, L, j, V - pe, ue, ce, oe)];
     }), H = !(T.back || T.type === "notebook" || T.type === "form" || T.type === "envelope" || T.type === "newspaper" || T.type === "postcard" || T.type === "blueprint" || ["coffee", "water", "prints", "aged", "wine", "ink", "foxing", "faded", "staple", "grease", "dogear", "damp", "clip"].some((C) => T.states.includes(C))), le = uo(T), we = !(T.type === "notebook" || T.type === "form" || T.type === "envelope" || T.type === "punchcard" || T.type === "parchment" || T.type === "postcard" || T.states.includes("aged") || T.states.includes("torn") || le), [Ve, Ne, He, h] = await Promise.all([
       Et.run("creases", [{ seed: T.seed, shape: T.shape, w: D.w, h: D.h, card: !!D.card, foldY: ee, states: T.states }, Z, z]),
       rt(T, D, "front", te),
@@ -1798,15 +1798,15 @@ function lt(e, n = {}) {
       t.deleteVertexArray(T.vao), T.bufs.forEach((D) => t.deleteBuffer(D));
     }), S.letter && ie(S.letter);
   }
-  function me(S, T, D) {
+  function be(S, T, D) {
     return S.lod = lo(S.lod, Ze(S, T.p) * T.sc * D);
   }
-  function be(S, T, D, G) {
+  function ye(S, T, D, G) {
     let L = T.f || 0, j = Me.mul(Me.T(T.cx, T.cy, (T.zoff || 0) * T.sc + 0.12 * T.sc * Math.sin(Math.PI * L)), Me.S(T.sc));
     j = Me.mul(j, Me.RZ(T.rot[2])), j = Me.mul(j, Me.RX(T.rot[0])), j = Me.mul(j, Me.RY(T.rot[1] + Math.PI * Be($(L)))), T.local && (j = Me.mul(j, Me.T(T.local[0], T.local[1], T.local[2])));
     let O = f.u;
-    t.useProgram(f.p), [[S.tH, "uH"], [S.tPF, "uPrintF"], [S.tPB, "uPrintB"], [S.tFx, "uFx"]].forEach(([K, pe], oe) => {
-      t.activeTexture(t.TEXTURE0 + oe), t.bindTexture(t.TEXTURE_2D, K), t.uniform1i(O[pe], oe);
+    t.useProgram(f.p), [[S.tH, "uH"], [S.tPF, "uPrintF"], [S.tPB, "uPrintB"], [S.tFx, "uFx"]].forEach(([K, de], re) => {
+      t.activeTexture(t.TEXTURE0 + re), t.bindTexture(t.TEXTURE_2D, K), t.uniform1i(O[de], re);
     }), t.activeTexture(t.TEXTURE4), t.bindTexture(t.TEXTURE_2D, X()), t.uniform1i(O.uGrain, 4), t.uniform2f(O.uGrainK, S.w * 5, S.h * 5);
     let Z = T.L || We;
     t.uniform1i(O.uShape, S.F.shape), t.uniform1f(O.uP, $(T.p)), t.uniform1f(O.uK0, S.F.k0), t.uniform1f(O.uKres, 0.06), t.uniform1f(O.uA0, S.F.A0), t.uniform1f(O.uAres, S.F.Ares), t.uniform1f(O.uSeedA, S.seedA), t.uniform1f(O.uSquash, S.F.squash), t.uniform1f(O.uRoll, S.F.roll || 0.03);
@@ -1816,15 +1816,15 @@ function lt(e, n = {}) {
     t.uniform1f(O.uThru, W), t.uniform1f(O.uTime, T.time || 0), t.uniform1f(O.uFront, T.front ?? -1), t.uniform1f(O.uDestroy, T.destroy ? 1 : 0), t.uniform1f(O.uInkMax, 24e-4 * T.sc);
     let Q = T.lampPos || [0, 0, 10];
     t.uniform3f(O.uLampPos, Q[0], Q[1], Q[2]), t.uniform1f(O.uLamp, T.lamp || 0), t.uniform1f(O.uLampR, T.lampR || 1), t.uniformMatrix4fv(O.uModel, !1, j), t.uniformMatrix4fv(O.uProj, !1, D), (S.T.card ? [1, 0] : [0]).forEach((K) => {
-      t.uniform1f(O.uEdge, K), S.lods[G].forEach((pe, oe) => {
-        let de = oe === 1;
-        de && (S.torn || (T.tear || 0) >= 1) || (t.uniform1f(O.uIsStub, de ? 1 : 0), t.uniform1f(O.uTear, de && T.tear || 0), t.bindVertexArray(pe.vao), t.drawElements(t.TRIANGLES, pe.count, t.UNSIGNED_SHORT, 0));
+      t.uniform1f(O.uEdge, K), S.lods[G].forEach((de, re) => {
+        let he = re === 1;
+        he && (S.torn || (T.tear || 0) >= 1) || (t.uniform1f(O.uIsStub, he ? 1 : 0), t.uniform1f(O.uTear, he && T.tear || 0), t.bindVertexArray(de.vao), t.drawElements(t.TRIANGLES, de.count, t.UNSIGNED_SHORT, 0));
       });
     });
   }
   function Te(S, T, D) {
     t.useProgram(o.p), t.disable(t.DEPTH_TEST), t.enable(t.BLEND), t.blendFunc(t.ONE, t.ONE_MINUS_SRC_ALPHA);
-    let G = he($(T.p)), L = [S.F.ext[0] / 2 * T.sc, S.F.ext[1] / 2 * T.sc], j = [L[0] + (S.half[0] * T.sc - L[0]) * G, L[1] + (S.half[1] * T.sc - L[1]) * G], O = Math.min(Math.min(L[0], L[1]) * (1 - G) + 0.012 * T.sc * G, j[0], j[1]), Z = (0.04 + 0.08 * T.lift + 0.04 * (1 - G)) * T.sc, z = T.L || We, te = Math.hypot(z[0], z[1]) || 1, W = (0.05 + 0.1 * T.lift) * T.sc * Math.min(1.6, te / Math.max(0.25, z[2]));
+    let G = me($(T.p)), L = [S.F.ext[0] / 2 * T.sc, S.F.ext[1] / 2 * T.sc], j = [L[0] + (S.half[0] * T.sc - L[0]) * G, L[1] + (S.half[1] * T.sc - L[1]) * G], O = Math.min(Math.min(L[0], L[1]) * (1 - G) + 0.012 * T.sc * G, j[0], j[1]), Z = (0.04 + 0.08 * T.lift + 0.04 * (1 - G)) * T.sc, z = T.L || We, te = Math.hypot(z[0], z[1]) || 1, W = (0.05 + 0.1 * T.lift) * T.sc * Math.min(1.6, te / Math.max(0.25, z[2]));
     t.uniform3f(o.u.uC, T.cx - z[0] / te * W, T.cy - z[1] / te * W, -0.25 * T.sc), t.uniform2f(o.u.uHS, j[0], j[1]), t.uniform1f(o.u.uR, O), t.uniform1f(o.u.uSoft, Z), t.uniform1f(o.u.uA, (0.62 - 0.2 * T.lift) * (T.alpha ?? 1)), t.uniformMatrix4fv(o.u.uProj, !1, D), t.activeTexture(t.TEXTURE0), t.bindTexture(t.TEXTURE_2D, S.tFx), t.uniform1i(o.u.uFx, 0), t.uniform1f(o.u.uOpen, $((T.p - 0.85) / 0.15)), t.uniform1f(o.u.uFront, T.front ?? -1), t.uniform1f(o.u.uFlip, (T.f || 0) > 0.5 ? 1 : 0), t.bindVertexArray(a), t.drawArrays(t.TRIANGLE_STRIP, 0, 4);
   }
   function Ce(S, T, D, G = e.width, L = e.height, j = !1) {
@@ -1833,7 +1833,7 @@ function lt(e, n = {}) {
     let O = Me.mul(Me.persp(Ae, G / L, 0.1, 100), Me.T(0, 0, -Ie));
     T && (T.st.alpha ?? 1) > 0.01 && Te(T.P, T.st, O), t.disable(t.BLEND), t.enable(t.DEPTH_TEST);
     let Z = L / (2 * Ie * Math.tan(Ae / 2));
-    if (S.forEach((z) => be(z.P, z.st, O, j ? 0 : me(z.P, z.st, Z))), D && D.n) {
+    if (S.forEach((z) => ye(z.P, z.st, O, j ? 0 : be(z.P, z.st, Z))), D && D.n) {
       let z = D.buffer();
       t.useProgram(r.p), t.disable(t.DEPTH_TEST), t.enable(t.BLEND), t.blendFunc(t.ONE, t.ONE_MINUS_SRC_ALPHA), t.uniformMatrix4fv(r.u.uProj, !1, O), t.uniform1f(r.u.uPx, L / (2 * Math.tan(Ae / 2))), t.bindVertexArray(u), t.bindBuffer(t.ARRAY_BUFFER, l), t.bufferSubData(t.ARRAY_BUFFER, 0, z), t.drawArrays(t.POINTS, 0, z.length / 8);
     }
@@ -1851,8 +1851,8 @@ function lt(e, n = {}) {
       t.bindTexture(t.TEXTURE_2D, ee), t.texImage2D(t.TEXTURE_2D, 0, t.RGBA8, L, L, 0, t.RGBA, t.UNSIGNED_BYTE, null), t.texParameteri(t.TEXTURE_2D, t.TEXTURE_MIN_FILTER, t.LINEAR);
       let K = t.createRenderbuffer();
       t.bindRenderbuffer(t.RENDERBUFFER, K), t.renderbufferStorage(t.RENDERBUFFER, t.DEPTH_COMPONENT16, L, L);
-      let pe = t.createFramebuffer();
-      t.bindFramebuffer(t.FRAMEBUFFER, pe), t.framebufferTexture2D(t.FRAMEBUFFER, t.COLOR_ATTACHMENT0, t.TEXTURE_2D, ee, 0), t.framebufferRenderbuffer(t.FRAMEBUFFER, t.DEPTH_ATTACHMENT, t.RENDERBUFFER, K), J = { fb: pe, t: ee, rb: K, S: L, c: Ee(L, L) };
+      let de = t.createFramebuffer();
+      t.bindFramebuffer(t.FRAMEBUFFER, de), t.framebufferTexture2D(t.FRAMEBUFFER, t.COLOR_ATTACHMENT0, t.TEXTURE_2D, ee, 0), t.framebufferRenderbuffer(t.FRAMEBUFFER, t.DEPTH_ATTACHMENT, t.RENDERBUFFER, K), J = { fb: de, t: ee, rb: K, S: L, c: Ee(L, L) };
     }
     t.bindFramebuffer(t.FRAMEBUFFER, J.fb);
     let j = L / (2 * Ie * Math.tan(Ae / 2)), O = T ? at(S) : 0, Z = 0.9 * L / (Ze(S, O) * j), { items: z } = Qe(S, { p: O, f: 0, tear: 0, burnOpen: 0 }, { cx: 0, cy: 0, sc: Z, scLetter: Z, rot: pn(S, O), lift: 0, vhU: 1 });
@@ -1861,10 +1861,10 @@ function lt(e, n = {}) {
     t.readPixels(0, 0, L, L, t.RGBA, t.UNSIGNED_BYTE, te), t.bindFramebuffer(t.FRAMEBUFFER, null);
     let W = J.c.getContext("2d"), Q = W.createImageData(L, L);
     for (let ee = 0; ee < L; ee++) {
-      let K = (L - 1 - ee) * L * 4, pe = ee * L * 4;
-      for (let oe = 0; oe < L * 4; oe += 4) {
-        let de = te[K + oe + 3], Fe = de ? 255 / de : 0;
-        Q.data[pe + oe] = Math.min(255, te[K + oe] * Fe), Q.data[pe + oe + 1] = Math.min(255, te[K + oe + 1] * Fe), Q.data[pe + oe + 2] = Math.min(255, te[K + oe + 2] * Fe), Q.data[pe + oe + 3] = de;
+      let K = (L - 1 - ee) * L * 4, de = ee * L * 4;
+      for (let re = 0; re < L * 4; re += 4) {
+        let he = te[K + re + 3], Fe = he ? 255 / he : 0;
+        Q.data[de + re] = Math.min(255, te[K + re] * Fe), Q.data[de + re + 1] = Math.min(255, te[K + re + 1] * Fe), Q.data[de + re + 2] = Math.min(255, te[K + re + 2] * Fe), Q.data[de + re + 3] = he;
       }
     }
     return W.putImageData(Q, 0, 0), J.c.toDataURL(D, 0.9);
@@ -1942,7 +1942,7 @@ var cn = {
       s && (Y(), J());
     }), ae(M, window, "pointermove", (R) => {
       if (!e.flashlight || !s || s.phase !== "open" || s.dragging || R.pointerType === "touch") return;
-      let _ = s.boxCache || be(), N = !!_ && R.clientX > _.x0 - 30 && R.clientX < _.x1 + 30 && R.clientY > _.y0 - 30 && R.clientY < _.y1 + 30;
+      let _ = s.boxCache || ye(), N = !!_ && R.clientX > _.x0 - 30 && R.clientX < _.x1 + 30 && R.clientY > _.y0 - 30 && R.clientY < _.y1 + 30;
       st(s, R.clientX, R.clientY, o.clientWidth, o.clientHeight, o.clientHeight / (2 * Ie * Math.tan(Ae / 2)), N), J();
     }), ae(M, document, "mouseout", (R) => {
       s && !R.relatedTarget && (s.lampOn = 0, J());
@@ -1952,7 +1952,7 @@ var cn = {
       n = ze(e.motion);
     }), M.push(Rt(o, {
       active: () => s && s.phase === "open" ? s : null,
-      box: be,
+      box: ye,
       flip: () => L(),
       outside: () => T(),
       tap: (R) => {
@@ -1966,7 +1966,7 @@ var cn = {
     if (f) return t;
     f = !0, A();
     try {
-      t = lt(o, { onRestore: oe });
+      t = lt(o, { onRestore: re });
     } catch {
       t = null;
     }
@@ -1979,24 +1979,24 @@ var cn = {
   function x(h) {
     let v = h.getBoundingClientRect(), R = 0;
     try {
-      let re = getComputedStyle(h);
-      if (re.transform && re.transform !== "none") {
-        let Re = new DOMMatrixReadOnly(re.transform);
+      let oe = getComputedStyle(h);
+      if (oe.transform && oe.transform !== "none") {
+        let Re = new DOMMatrixReadOnly(oe.transform);
         R = Math.atan2(Re.b, Re.a);
       }
-      let ye = /^(-?[\d.]+)deg$/.exec(re.rotate || "");
-      ye && (R += +ye[1] * Math.PI / 180);
+      let pe = /^(-?[\d.]+)deg$/.exec(oe.rotate || "");
+      pe && (R += +pe[1] * Math.PI / 180);
     } catch {
     }
     let _ = Math.abs(Math.cos(R)), N = Math.abs(Math.sin(R)), C = _ * _ - N * N, q = v.width, V = v.height;
     C > 0.3 && (q = (_ * v.width - N * v.height) / C, V = (_ * v.height - N * v.width) / C), (!(q > 0) || !(V > 0)) && (q = v.width, V = v.height, R = 0);
-    let fe = v.left + v.width / 2, ge = v.top + v.height / 2;
-    return { left: fe - q / 2, top: ge - V / 2, width: q, height: V, ang: R };
+    let ue = v.left + v.width / 2, ce = v.top + v.height / 2;
+    return { left: ue - q / 2, top: ce - V / 2, width: q, height: V, ang: R };
   }
   function ie(h) {
-    let v = s.P, R = o.clientWidth, _ = o.clientHeight, N = _ / (2 * Ie * Math.tan(Ae / 2)), C = s.from, q = C.left + C.width / 2, V = C.top + C.height / 2, fe = (q - R / 2) / N, ge = -(V - _ / 2) / N, re = 0.9 * C.width / ((s.ext0 || v.extent) * N), ye = v.cfg.type === "envelope", Re = ye ? Math.min(0.5 * _ / (v.T.body * N), 0.7 * R / (v.w * N)) : Math.min(0.86 * _ / (v.h * N), 0.9 * R / (v.w * N)), Ge = v.letter, gn = Ge ? Math.min(0.86 * _ / (Ge.h * N), 0.9 * R / (Ge.w * N)) : Re, Ue = n ? 1 : s.tf, zt = he($(ye ? s.p * 2 : s.p)), bn = Math.hypot(fe, ge), Xt = (1 - Ue) * (1 - Ue), Yt = 2 * (1 - Ue) * Ue, yn = s.arc || 0.24, vn = Xt * fe + Yt * fe * 0.5, _t = Xt * ge + Yt * (ge * 0.5 + yn * bn), ft = v.F, Tn = ft.shape === 0 && ft.squash > 0.5 ? 1 : ft.shape === 1 || ft.shape === 2 ? 0.8 : 0.45, En = n ? 0 : he(Ue) * Tn, Sn = [0.55, 1.15, 0.35], Mn = [0, 0, -0.02], ut = v.pose.map((ke, jt) => (ke + Sn[jt] * En) * (1 - zt) + Mn[jt] * zt);
-    C.ang && (ut[2] -= C.ang * (1 - he(Ue)));
-    let Ft = re + (Re - re) * Math.pow(Ue, 1.25), Vt = 0.9 * C.width / N, Ht = s.pre ?? 1, et = s.bounce ?? 1, pt = s.settle ?? 1;
+    let v = s.P, R = o.clientWidth, _ = o.clientHeight, N = _ / (2 * Ie * Math.tan(Ae / 2)), C = s.from, q = C.left + C.width / 2, V = C.top + C.height / 2, ue = (q - R / 2) / N, ce = -(V - _ / 2) / N, oe = 0.9 * C.width / ((s.ext0 || v.extent) * N), pe = v.cfg.type === "envelope", Re = pe ? Math.min(0.5 * _ / (v.T.body * N), 0.7 * R / (v.w * N)) : Math.min(0.86 * _ / (v.h * N), 0.9 * R / (v.w * N)), Ge = v.letter, gn = Ge ? Math.min(0.86 * _ / (Ge.h * N), 0.9 * R / (Ge.w * N)) : Re, Ue = n ? 1 : s.tf, zt = me($(pe ? s.p * 2 : s.p)), bn = Math.hypot(ue, ce), Xt = (1 - Ue) * (1 - Ue), Yt = 2 * (1 - Ue) * Ue, yn = s.arc || 0.24, vn = Xt * ue + Yt * ue * 0.5, _t = Xt * ce + Yt * (ce * 0.5 + yn * bn), ft = v.F, Tn = ft.shape === 0 && ft.squash > 0.5 ? 1 : ft.shape === 1 || ft.shape === 2 ? 0.8 : 0.45, En = n ? 0 : me(Ue) * Tn, Sn = [0.55, 1.15, 0.35], Mn = [0, 0, -0.02], ut = v.pose.map((ke, jt) => (ke + Sn[jt] * En) * (1 - zt) + Mn[jt] * zt);
+    C.ang && (ut[2] -= C.ang * (1 - me(Ue)));
+    let Ft = oe + (Re - oe) * Math.pow(Ue, 1.25), Vt = 0.9 * C.width / N, Ht = s.pre ?? 1, et = s.bounce ?? 1, pt = s.settle ?? 1;
     if (Ht < 1) {
       let ke = Math.sin(Math.PI * Ht);
       Ft *= 1 + 0.12 * ke, _t += ke * 0.16 * Vt;
@@ -2009,18 +2009,18 @@ var cn = {
     for (let ke = 0; ke < 3; ke++) ut[ke] += $t[ke];
     return Ft *= 1 + 0.01 * Lt, { cx: vn, cy: _t, sc: Ft, scLetter: gn, rot: ut, adjust: $t, lift: Math.sin(Math.PI * Ue), time: h / 1e3, ppu: N, vw: R, vh: _, vhU: _ / N, L: We, lampPos: s.lampPos, lamp: s.lamp || 0, lampR: 0.3 * _ / N };
   }
-  function me(h = performance.now()) {
+  function be(h = performance.now()) {
     let v = ie(h);
     return { b: v, scene: Qe(s.P, s, v) };
   }
-  function be() {
+  function ye() {
     if (!s) return null;
-    let { b: h, scene: v } = me();
+    let { b: h, scene: v } = be();
     return it(v.active.P, v.active.st, h.ppu, h.vw, h.vh);
   }
   function Te() {
     if (!s || s.P.stubX === null || s.P.torn || s.p < 0.95 || s.f > 0.01) return null;
-    let { b: h, scene: v } = me(), R = v.active.st, _ = s.P, N = h.vw / 2 + R.cx * h.ppu, C = h.vh / 2 - R.cy * h.ppu;
+    let { b: h, scene: v } = be(), R = v.active.st, _ = s.P, N = h.vw / 2 + R.cx * h.ppu, C = h.vh / 2 - R.cy * h.ppu;
     return { x0: N + _.stubX * R.sc * h.ppu, x1: N + _.half[0] * R.sc * h.ppu, y0: C - _.half[1] * R.sc * h.ppu, y1: C + _.half[1] * R.sc * h.ppu };
   }
   function Ce(h) {
@@ -2036,7 +2036,7 @@ var cn = {
     s.phase === "closing" && !n && s.destroy === void 0 && S();
     let _ = Pt(s, v);
     s.lampMoving = _, s.P.burnPts && s.P.front0 > -0.5 && s.phase === "open" && s.destroy === void 0 && (s.burnOpen = Math.min(0.08, (s.burnOpen || 0) + v * 4e-3));
-    let { b: N, scene: C } = me(h);
+    let { b: N, scene: C } = be(h);
     s.boxCache = it(C.active.P, C.active.st, N.ppu, N.vw, N.vh), kt(b, s, C, v), b.step(v), t.draw(C.items, C.shadow, b), s.pPrev = s.p;
     let q = C.active.st.front > -0.5 && !!C.active.P.burnPts;
     if (s.ashes && (b.n === 0 || h > s.ashesEnd)) {
@@ -2057,31 +2057,30 @@ var cn = {
     ve.set("opens." + v.cfg.id, R), (v.hasRedaction || v.letter && v.letter.hasRedaction) && requestAnimationFrame(() => {
       s && s.P === v && Promise.all([v.hasRedaction && t.refreshPrint(v), v.letter && v.letter.hasRedaction && t.refreshPrint(v.letter)]).then(J, J);
     });
-    let _ = h.opened ? at(v) : 0;
-    s = { P: v, ent: h, from: x(h.btn), tf: 0, p: _, ext0: Ze(v, _), f: 0, tear: 0, tw: [], phase: "opening", dragging: !1, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 }, b.clear(), h.btn.classList.add("active"), document.body.classList.add("crumple-open"), o.style.display = "block", o.style.pointerEvents = "auto", r.classList.add("on"), a.classList.add("on"), a.setAttribute("aria-label", Pe[v.cfg.type].name), l.focus({ preventScroll: !0 }), u.hidden = v.stubX === null || v.torn, d.replaceChildren(), H(v.cfg.text, d), v.cfg.back && (d.append(`
+    let _ = v.cfg.open === "flat", N = _ ? 1 : h.opened ? at(v) : 0;
+    s = { P: v, ent: h, from: x(h.btn), tf: 0, p: N, ext0: Ze(v, N), f: 0, tear: 0, tw: [], phase: "opening", dragging: !1, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 }, b.clear(), h.btn.classList.add("active"), document.body.classList.add("crumple-open"), o.style.display = "block", o.style.pointerEvents = "auto", r.classList.add("on"), a.classList.add("on"), a.setAttribute("aria-label", Pe[v.cfg.type].name), l.focus({ preventScroll: !0 }), u.hidden = v.stubX === null || v.torn, d.replaceChildren(), H(v.cfg.text, d), v.cfg.back && (d.append(`
 
 \u2014 ` + e.labels.back + ` \u2014
 `), H(v.cfg.back, d));
-    let N = v.cfg.open === "drag", C = v.cfg.type === "envelope", q = () => {
-      s && (s.phase = "open", N && s.p < 0.5 && p.classList.add("on"));
+    let C = v.cfg.open === "drag", q = v.cfg.type === "envelope", V = () => {
+      s && (s.phase = "open", C && s.p < 0.5 && p.classList.add("on"));
     };
     if (n)
       o.style.opacity = "0", requestAnimationFrame(() => {
         o.style.opacity = "1";
-      }), s.tf = 1, s.phase = "open", N ? p.classList.add("on") : (ce(s, "p", 1, X * (C ? 1.6 : 1), $e), ue.play("uncrumple", X, 0, { type: v.cfg.type, gsm: v.cfg.gsm }));
+      }), s.tf = 1, s.phase = "open", _ || (C ? p.classList.add("on") : (ge(s, "p", 1, X * (q ? 1.6 : 1), $e), fe.play("uncrumple", X, 0, { type: v.cfg.type, gsm: v.cfg.gsm })));
     else {
       s.pre = 0, s.arc = 0.24;
-      let fe = I * 0.55, ge = C ? B * 1.85 : B;
-      if (ce(s, "pre", 1, I, Se), ce(s, "tf", 1, F, Kt, fe, q), !N) {
-        let re = () => {
-          s && s.phase !== "closing" && (s.settle = 0, ce(s, "settle", 1, 0.9, Se), J());
-        };
-        ce(s, "p", 1, ge, C ? je : ht(v), fe + P, re), ue.play(C ? "seal" : "uncrumple", ge, fe + P, { type: v.cfg.type, gsm: v.cfg.gsm });
-      }
+      let ce = I * 0.55, oe = q ? B * 1.85 : B, pe = () => {
+        s && s.phase !== "closing" && (s.settle = 0, ge(s, "settle", 1, 0.9, Se), J());
+      };
+      ge(s, "pre", 1, I, Se), ge(s, "tf", 1, F, Kt, ce, _ ? () => {
+        V(), pe();
+      } : V), !C && !_ && (ge(s, "p", 1, oe, q ? je : ht(v), ce + P, pe), fe.play(q ? "seal" : "uncrumple", oe, ce + P, { type: v.cfg.type, gsm: v.cfg.gsm }));
     }
-    v.front0 > -0.5 && ue.play("fire", 2.5, 0.6), e.remember && ve.set("opened." + v.cfg.id, !0), qe(h.btn, "open", { id: v.cfg.id, openings: R }), J();
-    let { scene: V } = me();
-    t.draw(V.items, V.shadow, b);
+    v.front0 > -0.5 && fe.play("fire", 2.5, 0.6), e.remember && ve.set("opened." + v.cfg.id, !0), qe(h.btn, "open", { id: v.cfg.id, openings: R }), J();
+    let { scene: ue } = be();
+    t.draw(ue.items, ue.shadow, b);
   }
   function Ye() {
     !s || !s.burnOpen || (s.P.burned = Math.min(0.2, s.P.burned + s.burnOpen), ve.set("burned." + s.P.cfg.id, s.P.burned), s.burnOpen = 0);
@@ -2097,23 +2096,23 @@ var cn = {
       return;
     }
     Ye(), s.phase = "closing", s.dragging = !1, s.lampOn = 0, s.from = x(s.ent.btn), r.classList.remove("on"), a.classList.remove("on"), p.classList.remove("on"), o.style.pointerEvents = "none", s.tw = s.tw.filter((N) => N.key !== "settle"), s.settle = 1;
-    let h = s.P.cfg.type === "envelope", v = _e(s.P.cfg.id) ? at(s.P) : 0;
+    let h = s.P.cfg.type === "envelope", v = s.P.cfg.open === "flat" ? 1 : _e(s.P.cfg.id) ? at(s.P) : 0;
     s.tf > 0.999 && (s.ext0 = Ze(s.P, v));
     let R = n ? 0.6 : h ? 1.9 : 0.85, _ = R * Math.max(0.35, s.p - v);
-    if (s.f > 0 && ce(s, "f", 0, 0.45, Be), s.p > v + 0.02 && ue.play("crumple", _, 0, { type: s.P.cfg.type, gsm: s.P.cfg.gsm }), ce(s, "p", v, _, h ? je : ct(s.P)), n) ce(s, "tf", 1, R, Se, 0, G);
+    if (s.f > 0 && ge(s, "f", 0, 0.45, Be), s.p > v + 0.02 && fe.play("crumple", _, 0, { type: s.P.cfg.type, gsm: s.P.cfg.gsm }), ge(s, "p", v, _, h ? je : ct(s.P)), n) ge(s, "tf", 1, R, Se, 0, G);
     else {
       s.tf > 0.999 && (s.arc = 0.34);
       let N = () => {
-        s && (s.bounce = 0, ce(s, "bounce", 1, 0.36, Se, 0, G));
+        s && (s.bounce = 0, ge(s, "bounce", 1, 0.36, Se, 0, G));
       };
-      ce(s, "tf", 0, 0.78, xt, _ * (h ? 0.8 : 0.5), N);
+      ge(s, "tf", 0, 0.78, xt, _ * (h ? 0.8 : 0.5), N);
     }
     qe(s.ent.btn, "close", { id: s.P.cfg.id }), J();
   }
   function D() {
-    Ye(), s.phase = "closing", s.dragging = !1, a.classList.remove("on"), p.classList.remove("on"), o.style.pointerEvents = "none", s.f > 0 && ce(s, "f", 0, 0.4, Be);
+    Ye(), s.phase = "closing", s.dragging = !1, a.classList.remove("on"), p.classList.remove("on"), o.style.pointerEvents = "none", s.f > 0 && ge(s, "f", 0, 0.4, Be);
     let h = s.P.letter || s.P;
-    s.destroy = Math.max(h.front0 > -0.5 ? h.front0 + h.burned : -0.06, -0.06), ue.play("fire", 2.8), ce(s, "destroy", 1.6, n ? 1.2 : 2.6, Se, 0, () => {
+    s.destroy = Math.max(h.front0 > -0.5 ? h.front0 + h.burned : -0.06, -0.06), fe.play("fire", 2.8), ge(s, "destroy", 1.6, n ? 1.2 : 2.6, Se, 0, () => {
       if (!s) return;
       s.ashes = !0, s.ashesEnd = performance.now() + 3e3, r.classList.remove("on");
       let v = s.ent;
@@ -2127,13 +2126,13 @@ var cn = {
     let R = () => {
       !s && o && (o.style.display = "none", o.style.opacity = ""), v ? (h.btn.hidden = !0, h.btn.classList.remove("active")) : (!s || s.ent !== h) && h.btn.classList.remove("active");
     };
-    n ? (o.style.opacity = "0", setTimeout(R, 300)) : R(), d.textContent = "", v || h.btn.focus({ preventScroll: !0 }), de(h), qe(h.btn, "closed", { id: h.cfg.id });
+    n ? (o.style.opacity = "0", setTimeout(R, 300)) : R(), d.textContent = "", v || h.btn.focus({ preventScroll: !0 }), he(h), qe(h.btn, "closed", { id: h.cfg.id });
   }
   function L() {
-    !s || s.phase === "closing" || s.destroy !== void 0 || (ue.play("flip", 1, 0, { type: s.P.cfg.type, gsm: s.P.cfg.gsm }), xe(10), ce(s, "f", s.f < 0.5 ? 1 : 0, 0.8, Se), qe(s.ent.btn, "flip", { id: s.P.cfg.id, back: s.f < 0.5 }), J());
+    !s || s.phase === "closing" || s.destroy !== void 0 || (fe.play("flip", 1, 0, { type: s.P.cfg.type, gsm: s.P.cfg.gsm }), xe(10), ge(s, "f", s.f < 0.5 ? 1 : 0, 0.8, Se), qe(s.ent.btn, "flip", { id: s.P.cfg.id, back: s.f < 0.5 }), J());
   }
   function j() {
-    !s || s.P.stubX === null || s.P.torn || s.tear > 0 || s.p < 0.95 || s.f > 0.01 || (ue.play("tear", 1, 0, { type: s.P.cfg.type, gsm: s.P.cfg.gsm }), xe([15, 20, 15, 20, 30]), qe(s.ent.btn, "tear", { id: s.P.cfg.id }), u.hidden = !0, ce(s, "tear", 1, n ? 0.3 : 1, Se, 0, () => {
+    !s || s.P.stubX === null || s.P.torn || s.tear > 0 || s.p < 0.95 || s.f > 0.01 || (fe.play("tear", 1, 0, { type: s.P.cfg.type, gsm: s.P.cfg.gsm }), xe([15, 20, 15, 20, 30]), qe(s.ent.btn, "tear", { id: s.P.cfg.id }), u.hidden = !0, ge(s, "tear", 1, n ? 0.3 : 1, Se, 0, () => {
       s && (s.P.torn = !0);
     }), J());
   }
@@ -2158,7 +2157,7 @@ var cn = {
       let V = () => {
         W(() => K(h));
       };
-      ["pointerenter", "focus", "touchstart"].forEach((fe) => ae(h.off, v, fe, V, { once: !0, passive: !0 })), ae(h.off, v, "pointerdown", () => K(h), { passive: !0 });
+      ["pointerenter", "focus", "touchstart"].forEach((ue) => ae(h.off, v, ue, V, { once: !0, passive: !0 })), ae(h.off, v, "pointerdown", () => K(h), { passive: !0 });
     } else te(h);
   }
   function z(h) {
@@ -2174,10 +2173,10 @@ var cn = {
   function te(h) {
     if ("IntersectionObserver" in window) {
       let v = new IntersectionObserver((R) => R.forEach((_) => {
-        _.isIntersecting && (v.disconnect(), W(() => K(h).then(() => de(h))));
+        _.isIntersecting && (v.disconnect(), W(() => K(h).then(() => he(h))));
       }), { rootMargin: "600px 0px" });
       h.io = v, v.observe(h.btn);
-    } else W(() => K(h).then(() => de(h)));
+    } else W(() => K(h).then(() => he(h)));
   }
   let W = (h) => globalThis.requestIdleCallback ? requestIdleCallback(h, { timeout: 700 }) : setTimeout(h, 60), Q = [], ee = 0;
   function K(h) {
@@ -2185,9 +2184,9 @@ var cn = {
       let v = Q.indexOf(h);
       return v >= 0 && Q.push(Q.splice(v, 1)[0]), Promise.resolve(h.P);
     }
-    return h.building ? h.building : h.building = pe(h);
+    return h.building ? h.building : h.building = de(h);
   }
-  async function pe(h) {
+  async function de(h) {
     let v = ee;
     try {
       if (h.gone || !U() || t.isLost()) return null;
@@ -2199,7 +2198,7 @@ var cn = {
         let N = Q.findIndex((q) => (!s || q !== s.ent) && q !== h);
         if (N < 0) break;
         let C = Q.splice(N, 1)[0];
-        !C.opts.snapshot && C.P && de(C), C.P && R.release(C.P), C.P = null, C.building = null;
+        !C.opts.snapshot && C.P && he(C), C.P && R.release(C.P), C.P = null, C.building = null;
       }
       return h.P;
     } catch (R) {
@@ -2208,19 +2207,19 @@ var cn = {
       v === ee && (h.building = null);
     }
   }
-  function oe() {
+  function re() {
     ee++;
     let h = Q.splice(0);
     if (y.forEach((v) => {
       v.P = null, v.building = null;
-    }), h.forEach((v) => K(v).then(() => de(v))), s) {
+    }), h.forEach((v) => K(v).then(() => he(v))), s) {
       let v = s.ent;
       s.rebuilding = !0, K(v).then((R) => {
         !s || s.ent !== v || (R ? (s.P = R, s.rebuilding = !1, J()) : (s.ashes = !1, G()));
       });
     }
   }
-  function de(h) {
+  function he(h) {
     if (h.destroyed || h.gone) return;
     h.opened = _e(h.cfg.id);
     let v = h.btn.querySelector("img");
@@ -2233,8 +2232,8 @@ var cn = {
   function Fe() {
     let h = !1;
     y.forEach((v) => {
-      ve.remove("opened." + v.cfg.id), !(!v.opened || v.destroyed) && (h = !0, de(v), v.btn.classList.remove("recrumple"), v.btn.offsetWidth, v.btn.classList.add("recrumple"));
-    }), h && ue.play("crumple", 0.9);
+      ve.remove("opened." + v.cfg.id), !(!v.opened || v.destroyed) && (h = !0, he(v), v.btn.classList.remove("recrumple"), v.btn.offsetWidth, v.btn.classList.add("recrumple"));
+    }), h && fe.play("crumple", 0.9);
   }
   function H(h, v) {
     let R = !1;
@@ -2245,21 +2244,21 @@ var cn = {
 `), R = C;
       let q = C ? _.slice(2) : _, V = C ? document.createElement("span") : v;
       C && (V.className = "crumple-h");
-      let fe = /~~([^~\n]+)~~(?:\{([^}\n]+)\})?|\[\[([^\]\n]+)\]\]/g, ge = 0, re;
-      for (; re = fe.exec(q); ) {
-        if (re.index > ge && V.append(q.slice(ge, re.index)), re[3] !== void 0) {
-          let ye = document.createElement("span");
-          ye.className = "crumple-redact", ye.setAttribute("role", "img"), ye.setAttribute("aria-label", "redacted"), ye.style.width = Math.max(3, re[3].length * 0.5) + "em", V.append(ye);
+      let ue = /~~([^~\n]+)~~(?:\{([^}\n]+)\})?|\[\[([^\]\n]+)\]\]/g, ce = 0, oe;
+      for (; oe = ue.exec(q); ) {
+        if (oe.index > ce && V.append(q.slice(ce, oe.index)), oe[3] !== void 0) {
+          let pe = document.createElement("span");
+          pe.className = "crumple-redact", pe.setAttribute("role", "img"), pe.setAttribute("aria-label", "redacted"), pe.style.width = Math.max(3, oe[3].length * 0.5) + "em", V.append(pe);
         } else {
-          let ye = document.createElement("del");
-          if (ye.textContent = re[1], V.append(ye), re[2] !== void 0) {
+          let pe = document.createElement("del");
+          if (pe.textContent = oe[1], V.append(pe), oe[2] !== void 0) {
             let Re = document.createElement("ins");
-            Re.textContent = re[2], V.append(Re);
+            Re.textContent = oe[2], V.append(Re);
           }
         }
-        ge = fe.lastIndex;
+        ce = ue.lastIndex;
       }
-      ge < q.length && V.append(q.slice(ge)), C && v.append(V);
+      ce < q.length && V.append(q.slice(ce)), C && v.append(V);
     });
   }
   function le(h) {
@@ -2323,15 +2322,15 @@ var cn = {
     // debugging/testing: draws a fixed frame (flight, unfold, flip, tear, burn front) of an attached paper
     async frame(h, v, R, _ = 0, N = 0, C) {
       let q = y[h];
-      await K(q), C !== void 0 && await t.ensureBurn(q.P), cancelAnimationFrame(E), E = 0, Y(), s = { P: q.P, ent: q, from: x(q.btn), tf: v, p: R, f: _, tear: N, tw: [], phase: "open", burnOpen: 0 }, C !== void 0 && (s.destroy = C), o.style.display = "block", r.classList.add("on"), y.forEach((fe) => fe.btn.classList.toggle("active", fe === q));
-      let { scene: V } = me();
+      await K(q), C !== void 0 && await t.ensureBurn(q.P), cancelAnimationFrame(E), E = 0, Y(), s = { P: q.P, ent: q, from: x(q.btn), tf: v, p: R, f: _, tear: N, tw: [], phase: "open", burnOpen: 0 }, C !== void 0 && (s.destroy = C), o.style.display = "block", r.classList.add("on"), y.forEach((ue) => ue.btn.classList.toggle("active", ue === q));
+      let { scene: V } = be();
       t.draw(V.items, V.shadow, null);
     },
     // debugging/testing: lights the flashlight at screen (x, y) and draws
     flashlight(h, v) {
       if (s) {
         st(s, h, v, o.clientWidth, o.clientHeight, o.clientHeight / (2 * Ie * Math.tan(Ae / 2)), !0), s.lampPos = s.lampGoal.slice(), s.lamp = 1;
-        let { scene: R } = me();
+        let { scene: R } = be();
         t.draw(R.items, R.shadow, null);
       }
     },
@@ -2351,14 +2350,14 @@ function po(e, n = {}) {
     f = null;
   }
   if (!f) return null;
-  let a = (A, U, Y, x, ie, me, be) => ce(A, U, Y, r ? x * 0.4 : x, ie, me, be), i = null, u = 0, l = 0, p = null, d = "", m = null, g = [], c = At(), y = { p: 1, f: 0, tear: 0, tw: [], dragging: !1, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 };
+  let a = (A, U, Y, x, ie, be, ye) => ge(A, U, Y, r ? x * 0.4 : x, ie, be, ye), i = null, u = 0, l = 0, p = null, d = "", m = null, g = [], c = At(), y = { p: 1, f: 0, tear: 0, tw: [], dragging: !1, lampPos: null, lampGoal: null, lamp: 0, lampOn: 0, burnOpen: 0 };
   function w() {
     let A = Math.min(window.devicePixelRatio || 1, 1.75, Math.sqrt(4e6 / Math.max(1, e.clientWidth * e.clientHeight))), U = Math.round(e.clientWidth * A), Y = Math.round(e.clientHeight * A);
     (e.width !== U || e.height !== Y) && (e.width = U, e.height = Y);
   }
   function M(A) {
-    let U = e.clientWidth, Y = e.clientHeight, x = Y / (2 * Ie * Math.tan(Ae / 2)), ie = i.cfg.type === "envelope", me = ie ? Math.min(t.fit * 0.69 * Y / (i.T.body * x), 0.7 * U / (i.w * x)) : Math.min(t.fit * Y / (i.h * x), (t.fit + 0.06) * U / (i.w * x)), be = i.letter ? Math.min(t.fit * Y / (i.letter.h * x), (t.fit + 0.06) * U / (i.letter.w * x)) : me, Te = he($(ie ? y.p * 2 : y.p)), Ce = [0, 0, -0.02];
-    return { cx: 0, cy: 0, sc: me, scLetter: be, rot: i.pose.map((J, _e) => J * (1 - Te) + Ce[_e] * Te), lift: 0, time: A / 1e3, ppu: x, vw: U, vh: Y, vhU: Y / x, L: We, lampPos: y.lampPos, lamp: y.lamp || 0, lampR: 0.3 * Y / x };
+    let U = e.clientWidth, Y = e.clientHeight, x = Y / (2 * Ie * Math.tan(Ae / 2)), ie = i.cfg.type === "envelope", be = ie ? Math.min(t.fit * 0.69 * Y / (i.T.body * x), 0.7 * U / (i.w * x)) : Math.min(t.fit * Y / (i.h * x), (t.fit + 0.06) * U / (i.w * x)), ye = i.letter ? Math.min(t.fit * Y / (i.letter.h * x), (t.fit + 0.06) * U / (i.letter.w * x)) : be, Te = me($(ie ? y.p * 2 : y.p)), Ce = [0, 0, -0.02];
+    return { cx: 0, cy: 0, sc: be, scLetter: ye, rot: i.pose.map((J, _e) => J * (1 - Te) + Ce[_e] * Te), lift: 0, time: A / 1e3, ppu: x, vw: U, vh: Y, vhU: Y / x, L: We, lampPos: y.lampPos, lamp: y.lamp || 0, lampR: 0.3 * Y / x };
   }
   let b = (A = performance.now()) => {
     let U = M(A);
@@ -2409,20 +2408,20 @@ function po(e, n = {}) {
       return Y !== l || o ? (f.release(x), null) : (i && f.release(i), i = x, y.tear = 0, y.f = 0, i.torn = !1, delete y.destroy, U !== void 0 && (y.tw = [], y.p = $(U)), c.clear(), E(), i);
     },
     crumple() {
-      i && (ue.play("crumple", 0.9, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), a(y, "p", 0, B() ? 1.9 : 0.9, B() ? je : ct(i)), E());
+      i && (fe.play("crumple", 0.9, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), a(y, "p", 0, B() ? 1.9 : 0.9, B() ? je : ct(i)), E());
     },
     uncrumple() {
-      i && (ue.play(B() ? "seal" : "uncrumple", 1.5, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), a(y, "p", 1, B() ? mn * 1.85 : mn, B() ? je : ht(i)), E());
+      i && (fe.play(B() ? "seal" : "uncrumple", 1.5, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), a(y, "p", 1, B() ? mn * 1.85 : mn, B() ? je : ht(i)), E());
     },
     toggle() {
       y.p > 0.5 ? X.crumple() : X.uncrumple();
     },
     // any time, except once the paper burns away; the side it shows is kept through crumple and unfold
     flip() {
-      !i || y.destroy !== void 0 || (ue.play("flip", 1, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), a(y, "f", y.f < 0.5 ? 1 : 0, 0.8, Se), E());
+      !i || y.destroy !== void 0 || (fe.play("flip", 1, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), a(y, "f", y.f < 0.5 ? 1 : 0, 0.8, Se), E());
     },
     tear() {
-      !i || i.stubX === null || y.tear > 0 || y.p < 0.95 || (ue.play("tear", 1, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), a(y, "tear", 1, 1, Se, 0, () => {
+      !i || i.stubX === null || y.tear > 0 || y.p < 0.95 || (fe.play("tear", 1, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), a(y, "tear", 1, 1, Se, 0, () => {
         i.torn = !0;
       }), E());
     },
@@ -2442,10 +2441,10 @@ function po(e, n = {}) {
       }
       if (i !== A || y.destroy !== void 0) return;
       let U = A.letter || A;
-      ue.play("fire", 2.6, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), y.destroy = Math.max(U.front0 > -0.5 ? U.front0 + U.burned : -0.06, -0.06), a(y, "destroy", 1.6, 2.6, Se), E();
+      fe.play("fire", 2.6, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), y.destroy = Math.max(U.front0 > -0.5 ? U.front0 + U.burned : -0.06, -0.06), a(y, "destroy", 1.6, 2.6, Se), E();
     },
     restore() {
-      delete y.destroy, c.clear(), i && ue.play("uncrumple", 0.8, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), E();
+      delete y.destroy, c.clear(), i && fe.play("uncrumple", 0.8, 0, { type: i.cfg.type, gsm: i.cfg.gsm }), E();
     },
     setProgress(A) {
       y.tw = [], y.p = $(A), E();
@@ -2511,7 +2510,7 @@ export {
   Zt as SHAPES,
   bt as STATES,
   It as Scene,
-  ue as Sound,
+  fe as Sound,
   po as Stage,
   Qt as TEXTS,
   Pe as TYPES,
